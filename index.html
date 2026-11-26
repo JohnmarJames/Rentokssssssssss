@@ -10,7 +10,7 @@
 <body>
 
 <!--
-    
+
 git add .
 git commit -m "Updated templates"
 git push
@@ -19,7 +19,14 @@ git push
 
 <div class="template-box">
 
-    <h2 class="box-title">PestPac CopyPaste</h2>
+    <div class="box-header">
+        <h2 class="box-title">PestPac CopyPaste</h2>
+
+        <div class="name-input">
+            <label for="agentName">Agent Name:</label>
+            <input type="text" id="agentName" value="INTJMUNAR">
+        </div>
+    </div>
 
     <div class="copy-item">
         <span id="scheduled"></span>
@@ -28,7 +35,7 @@ git push
 
     <div class="copy-item">
         <span id="scheduled prior"></span>
-        <button onclick="copyText('scheduled-prior')">Copy</button>
+        <button onclick="copyText('scheduled prior')">Copy</button>
     </div>
 
     <div class="copy-item">

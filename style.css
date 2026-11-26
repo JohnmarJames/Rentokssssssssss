@@ -25,3 +25,36 @@ body {
     border-radius: 5px;
     cursor: pointer;
 }
+
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.box-title {
+    margin: 0;
+}
+
+.name-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.name-input input {
+    width: 130px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+    .box-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
