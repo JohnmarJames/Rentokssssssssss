@@ -27,7 +27,7 @@ function updateTemplates() {
         `Unable to best fit sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
 
     document.getElementById("Unable2").textContent =
-        `Unable to best fit sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
+        `Unable to schedule sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
 }
 
 // Copy function
