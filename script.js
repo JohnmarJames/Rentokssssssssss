@@ -11,7 +11,7 @@ const currentDate =
     `${String(easternDate.getMonth() + 1).padStart(2, '0')}/` +
     `${String(easternDate.getDate()).padStart(2, '0')}/` +
     easternDate.getFullYear();
-    
+
 // Get agent name
 function getAgentName() {
     return document.getElementById("agentName").value.trim();
@@ -73,6 +73,441 @@ function copyText(elementId) {
 
     navigator.clipboard.writeText(text);
 }
+
+
+/* =================================
+   HEIC VIEWER AND JPG CONVERTER
+================================= */
+
+let heicFiles = [];
+let heicLibraryPromise = null;
+
+const heicInput = document.getElementById("heicInput");
+const heicUploadArea = document.getElementById("heicUploadArea");
+const heicPreviewContainer = document.getElementById("heicPreviewContainer");
+
+
+// Load HEIC library with fallback sources
+function loadHEICLibrary() {
+
+    if (window.heic2any) {
+        return Promise.resolve(window.heic2any);
+    }
+
+    if (heicLibraryPromise) {
+        return heicLibraryPromise;
+    }
+
+    heicLibraryPromise = (async () => {
+
+        const sources = [
+            "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
+            "https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js",
+            "https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"
+        ];
+
+        for (const source of sources) {
+
+            try {
+
+                await new Promise((resolve, reject) => {
+
+                    const script = document.createElement("script");
+
+                    script.src = source;
+                    script.async = true;
+
+                    script.onload = resolve;
+                    script.onerror = () => reject(
+                        new Error("Unable to load " + source)
+                    );
+
+                    document.head.appendChild(script);
+
+                });
+
+                if (typeof window.heic2any === "function") {
+                    return window.heic2any;
+                }
+
+            } catch (error) {
+                console.warn("HEIC CDN failed:", source);
+            }
+        }
+
+        throw new Error("All HEIC library sources failed.");
+
+    })();
+
+    return heicLibraryPromise;
+}
+
+
+// Open file selector
+heicUploadArea.addEventListener("click", () => {
+    heicInput.click();
+});
+
+
+// File selection
+heicInput.addEventListener("change", event => {
+
+    addHEICFiles(event.target.files);
+
+    heicInput.value = "";
+
+});
+
+
+// Drag and drop
+heicUploadArea.addEventListener("dragover", event => {
+
+    event.preventDefault();
+
+    heicUploadArea.classList.add("dragging");
+
+});
+
+heicUploadArea.addEventListener("dragleave", () => {
+
+    heicUploadArea.classList.remove("dragging");
+
+});
+
+heicUploadArea.addEventListener("drop", event => {
+
+    event.preventDefault();
+
+    heicUploadArea.classList.remove("dragging");
+
+    addHEICFiles(event.dataTransfer.files);
+
+});
+
+
+// Add files
+function addHEICFiles(files) {
+
+    const validFiles = Array.from(files).filter(file => {
+
+        return /\.(heic|heif)$/i.test(file.name) ||
+            /image\/(heic|heif)/i.test(file.type);
+
+    });
+
+    if (validFiles.length === 0) {
+
+        alert("Please select HEIC or HEIF images.");
+
+        return;
+    }
+
+    validFiles.forEach(file => {
+
+        heicFiles.push({
+
+            id: crypto.randomUUID(),
+
+            file: file,
+
+            converted: null,
+
+            preview: null,
+
+            status: "Waiting for conversion",
+
+            converting: false
+
+        });
+
+    });
+
+    renderHEICFiles();
+
+}
+
+
+// Render files
+function renderHEICFiles() {
+
+    heicPreviewContainer.innerHTML = "";
+
+    heicFiles.forEach((item, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "heic-card";
+
+        const preview = document.createElement("div");
+
+        preview.className = "heic-card-preview";
+
+        if (item.preview) {
+
+            const img = document.createElement("img");
+
+            img.src = item.preview;
+
+            img.alt = item.file.name;
+
+            preview.appendChild(img);
+
+        } else {
+
+            const placeholder = document.createElement("div");
+
+            placeholder.className = "heic-placeholder";
+
+            placeholder.textContent = "🖼️";
+
+            preview.appendChild(placeholder);
+
+        }
+
+        const info = document.createElement("div");
+
+        info.className = "heic-card-info";
+
+        const name = document.createElement("strong");
+
+        name.textContent = item.file.name;
+
+        const status = document.createElement("small");
+
+        status.textContent = item.status;
+
+        info.append(name, status);
+
+        const actions = document.createElement("div");
+
+        actions.className = "heic-card-actions";
+
+        const convertButton = document.createElement("button");
+
+        convertButton.className = "heic-convert-btn";
+
+        convertButton.dataset.convert = index;
+
+        convertButton.textContent = item.converting
+            ? "Converting..."
+            : item.converted
+                ? "Converted"
+                : "Convert to JPG";
+
+        convertButton.disabled = item.converting || !!item.converted;
+
+        const downloadButton = document.createElement("button");
+
+        downloadButton.className = "heic-download-btn";
+
+        downloadButton.dataset.download = index;
+
+        downloadButton.textContent = "Download JPG";
+
+        downloadButton.disabled = !item.converted;
+
+        const removeButton = document.createElement("button");
+
+        removeButton.className = "heic-remove-btn";
+
+        removeButton.dataset.remove = index;
+
+        removeButton.textContent = "Remove";
+
+        actions.append(
+            convertButton,
+            downloadButton,
+            removeButton
+        );
+
+        card.append(preview, info, actions);
+
+        heicPreviewContainer.appendChild(card);
+
+    });
+
+    document.getElementById("heicStatus").textContent =
+        `${heicFiles.length} image(s) uploaded`;
+
+    document.getElementById("convertAllBtn").disabled =
+        heicFiles.length === 0;
+
+}
+
+
+// Convert individual HEIC file
+async function convertHEIC(index) {
+
+    const item = heicFiles[index];
+
+    if (!item || item.converted || item.converting) {
+        return;
+    }
+
+    item.converting = true;
+
+    item.status = "Loading converter...";
+
+    renderHEICFiles();
+
+    try {
+
+        const heic2any = await loadHEICLibrary();
+
+        if (!heicFiles.includes(item)) return;
+
+        item.status = "Converting image...";
+
+        renderHEICFiles();
+
+        const result = await heic2any({
+
+            blob: item.file,
+
+            toType: "image/jpeg",
+
+            quality: 0.9
+
+        });
+
+        const convertedBlob = Array.isArray(result)
+            ? result[0]
+            : result;
+
+        if (!(convertedBlob instanceof Blob)) {
+            throw new Error("The converter did not return a valid image.");
+        }
+
+        if (!heicFiles.includes(item)) return;
+
+        item.converted = convertedBlob;
+
+        item.preview = URL.createObjectURL(convertedBlob);
+
+        item.status = "Successfully converted to JPG";
+
+        item.converting = false;
+
+        renderHEICFiles();
+
+    } catch (error) {
+
+        console.error("HEIC conversion error:", error);
+
+        item.status = "Failed: " + (error.message || "Unknown error");
+
+        item.converting = false;
+
+        renderHEICFiles();
+
+    }
+
+}
+
+
+// Convert all images
+async function convertAllHEIC() {
+
+    const button = document.getElementById("convertAllBtn");
+
+    button.disabled = true;
+
+    button.textContent = "Converting...";
+
+    try {
+
+        for (let index = 0; index < heicFiles.length; index++) {
+
+            const item = heicFiles[index];
+
+            if (!item.converted && !item.converting) {
+
+                await convertHEIC(index);
+
+            }
+
+        }
+
+    } finally {
+
+        button.textContent = "Convert All to JPG";
+
+        button.disabled = heicFiles.length === 0;
+
+    }
+
+}
+
+
+// Download JPG
+function downloadHEIC(index) {
+
+    const item = heicFiles[index];
+
+    if (!item || !item.converted) return;
+
+    const url = URL.createObjectURL(item.converted);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = item.file.name.replace(
+        /\.(heic|heif)$/i,
+        ".jpg"
+    );
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+}
+
+
+// Remove image
+function removeHEIC(index) {
+
+    const item = heicFiles[index];
+
+    if (!item) return;
+
+    if (item.preview) {
+        URL.revokeObjectURL(item.preview);
+    }
+
+    heicFiles.splice(index, 1);
+
+    renderHEICFiles();
+
+}
+
+
+// Handle buttons
+heicPreviewContainer.addEventListener("click", event => {
+
+    const convertButton = event.target.closest("[data-convert]");
+
+    const downloadButton = event.target.closest("[data-download]");
+
+    const removeButton = event.target.closest("[data-remove]");
+
+    if (convertButton) {
+        convertHEIC(Number(convertButton.dataset.convert));
+    }
+
+    if (downloadButton) {
+        downloadHEIC(Number(downloadButton.dataset.download));
+    }
+
+    if (removeButton) {
+        removeHEIC(Number(removeButton.dataset.remove));
+    }
+
+});
 
 
 

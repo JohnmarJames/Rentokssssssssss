@@ -26,10 +26,65 @@
                 onclick="showSection('imageCompiler', this)">
             <span>🖼️</span> Image Compiler
         </button>
+
+        <button class="nav-btn"
+                onclick="showSection('caseCounter', this)">
+            <span>1️⃣</span> Case Counter
+        </button>
+
+        <button class="nav-btn"
+                onclick="showSection('heicViewer', this)">
+            <span>👀</span> .HEIC VIEWER
+        </button>
     </div>
 
 </nav>
 
+
+
+<main id="heicViewer" class="page-section">
+    <div class="template-box">
+        <div class="box-header">
+            <h2 class="box-title">HEIC Viewer & Converter</h2>
+        </div>
+
+        <p class="compiler-description">
+            Upload HEIC or HEIF images to preview and convert them into JPG.
+        </p>
+
+        <div class="heic-upload-area" id="heicUploadArea">
+            <span>📁</span>
+            <h3>Upload HEIC Images</h3>
+            <p>Click to select or drag your images here</p>
+            <small>Supports .HEIC and .HEIF files</small>
+
+            <input
+                type="file"
+                id="heicInput"
+                accept=".heic,.heif,image/heic,image/heif"
+                multiple
+                hidden
+            >
+        </div>
+
+        <div class="heic-actions">
+            <span id="heicStatus">0 images uploaded</span>
+
+            <button id="convertAllBtn" onclick="convertAllHEIC()" disabled>
+                Convert All to JPG
+            </button>
+        </div>
+
+        <div id="heicPreviewContainer" class="heic-preview-container"></div>
+    </div>
+</main>
+
+
+<main id="caseCounter" class="page-section">
+
+    <h1 class="box-title">NOT AVAILABLE AS OF THE MOMENT</h2>
+
+</main>
 
 <!-- COPYPASTE SECTION -->
 <main id="copypaste" class="page-section active">
