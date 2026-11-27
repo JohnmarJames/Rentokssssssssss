@@ -27,11 +27,29 @@ function updateTemplates() {
     document.getElementById("scheduled prior").textContent =
         `Scheduled for SCHEDULEDATE prior to sales entry audit -- ${agent} -- ${currentDate} -- CASE#`;
 
+    document.getElementById("PlacedToday").textContent =
+        `Placed for today, ${currentDate} as requested  -- ${agent} -- ${currentDate} -- CASE#`; 
+
+    document.getElementById("PlacedPast").textContent =
+        `Placed for PASTSCHEDULEDATE as requested  -- ${agent} -- ${currentDate} -- CASE#`;
+    
+    document.getElementById("INT").textContent =
+        `${agent} -- ${currentDate} -- CASE#`;
+    
     document.getElementById("Unable1").textContent =
         `Unable to best fit sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
 
     document.getElementById("Unable2").textContent =
-        `Unable to best fit sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
+        `Unable to schedule sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
+
+    document.getElementById("WDO1").textContent =
+        `Final treatment sticker has been placed at`;
+
+    document.getElementById("WDO2").textContent =
+        `WDO INSPECTION PERFORMED`;
+    
+    
+
 
     document.getElementById("weekend").textContent =
         `We are unable to schedule the following order (weekend scheduling), therefore the order has been placed under house account. Planners/Branch, can you please contact the customer for available time and date.`;
