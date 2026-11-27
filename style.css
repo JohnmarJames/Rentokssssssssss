@@ -1,32 +1,45 @@
 
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #f4f4f4;
+    background: #0f1117;
     font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 25px;
+    color: #e5e7eb;
 }
 
+/* MAIN TEMPLATE CONTAINER */
+.template-box {
+    background: linear-gradient(
+        135deg,
+        #1e1b3a 0%,
+        #171923 100%
+    );
 
-.copy-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 15px;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    margin-bottom: 10px;
+    padding: 25px;
+    border-radius: 15px;
+
+    border: 1px solid #34304f;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto 30px auto;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.copy-item button {
-    padding: 8px 16px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+.template-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
-
+/* HEADER */
 .box-header {
     display: flex;
     justify-content: space-between;
@@ -37,24 +50,320 @@ body {
 
 .box-title {
     margin: 0;
+    color: #c4b5fd;
 }
 
+/* AGENT NAME INPUT */
 .name-input {
     display: flex;
     align-items: center;
     gap: 8px;
+    color: #d1d5db;
 }
 
 .name-input input {
-    width: 130px;
-    padding: 8px;
-    border: 1px solid #ccc;
+    width: 150px;
+    padding: 9px;
+
+    background: #252638;
+    color: #ffffff;
+
+    border: 1px solid #45415f;
     border-radius: 5px;
+    outline: none;
+
+    transition: border 0.2s ease;
 }
 
+.name-input input:focus {
+    border-color: #818cf8;
+}
+
+/* COPY ITEMS */
+.copy-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px;
+
+    background: #20212b;
+    color: #e5e7eb;
+
+    border: 1px solid #343541;
+    border-radius: 8px;
+
+    margin-bottom: 12px;
+}
+
+.copy-item span {
+    flex: 1;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* COPY BUTTON */
+.copy-item button {
+    padding: 9px 18px;
+
+    background: #4f46e5;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.copy-item button:hover {
+    background: #6366f1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(79, 70, 229, 0.3);
+}
+
+.copy-item button:active {
+    transform: scale(0.96);
+}
+
+
+
+.image-slots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.image-slot {
+    background: #20212b;
+    border: 1px solid #343541;
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.image-slot h3 {
+    color: #c4b5fd;
+    margin-top: 0;
+}
+
+.paste-area {
+    min-height: 280px;
+    background: #171923;
+    border: 2px dashed #45415f;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+    overflow: hidden;
+}
+
+.paste-area:hover,
+.paste-area:focus {
+    border-color: #818cf8;
+}
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #9ca3af;
+    text-align: center;
+    padding: 15px;
+}
+
+.placeholder span {
+    font-size: 35px;
+}
+
+.placeholder small {
+    color: #818cf8;
+}
+
+.preview-image {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.clear-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+    background: #3b2028;
+    color: #fca5a5;
+    border: 1px solid #63333d;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.compiler-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    color: #a5a5b5;
+}
+
+#downloadPdfBtn {
+    padding: 12px 22px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#downloadPdfBtn:disabled {
+    background: #39394a;
+    color: #858595;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+    .image-slots {
+        grid-template-columns: 1fr;
+    }
+
+    .compiler-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+
+/* TOP NAVIGATION */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #171923;
+    border: 1px solid #343541;
+    border-radius: 12px;
+
+    padding: 12px 22px;
+    margin: 0 auto 30px auto;
+
+    max-width: 1100px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* LOGO */
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #c4b5fd;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #818cf8;
+}
+
+/* NAVIGATION BUTTONS */
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: transparent;
+    color: #9ca3af;
+
+    border: none;
+    border-radius: 7px;
+
+    padding: 11px 16px;
+
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: #252638;
+    color: white;
+}
+
+.nav-btn.active {
+    background: #3730a3;
+    color: white;
+}
+
+/* PAGE NAVIGATION */
+.page-section {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* IMAGE COMPILER PLACEHOLDER */
+.image-compiler-content {
+    background: #20212b;
+    border: 1px dashed #45415f;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    color: #9ca3af;
+}
+
+/* MOBILE */
 @media (max-width: 600px) {
+
+    .top-bar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+    }
+
+    .nav-btn {
+        flex: 1;
+        padding: 10px 5px;
+    }
+}
+
+
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .template-box {
+        padding: 18px;
+    }
+
     .box-header {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .copy-item {
+        align-items: flex-start;
+    }
+
+    .copy-item button {
+        padding: 8px 12px;
     }
 }

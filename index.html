@@ -3,21 +3,40 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rentoks</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!--
+<!-- TOP NAVIGATION -->
+<nav class="top-bar">
 
-git add .
-git commit -m "Updated templates"
-git push
+    <div class="logo">
+        <span>REN</span>TOKS
+    </div>
 
--->    
+    <div class="nav-links">
+        <button class="nav-btn active"
+                onclick="showSection('copypaste', this)">
+            <span>📋</span> CopyPaste
+        </button>
 
-<div class="template-box">
+        <button class="nav-btn"
+                onclick="showSection('imageCompiler', this)">
+            <span>🖼️</span> Image Compiler
+        </button>
+    </div>
+
+</nav>
+
+
+<!-- COPYPASTE SECTION -->
+<main id="copypaste" class="page-section active">
+
+    <!-- PUT YOUR EXISTING PESTPAC TEMPLATE BOXES HERE -->
+
+    <div class="template-box">
 
     <div class="box-header">
         <h2 class="box-title">PestPac CopyPaste</h2>
@@ -50,8 +69,85 @@ git push
 
 </div>
 
+<div class="template-box">
+
+    <div class="box-header">
+        <h2 class="box-title">Salesforce CopyPaste</h2>
+    </div>
+
+    <div class="copy-item">
+        <span id="weekend"></span>
+        <button onclick="copyText('weekend')">Copy</button>
+    </div>
+
+    <div class="copy-item">
+        <span id="same-day"></span>
+        <button onclick="copyText('same-day')">Copy</button>
+    </div>
+
+</div>
 
 
-    <script src="script.js"></script>
+<div class="template-box">
+
+    <div class="box-header">
+        <h2 class="box-title">Salesforce Closing CopyPaste</h2>
+    </div>
+
+    <div class="copy-item">
+        <span id="closing1"></span>
+        <button onclick="copyText('closing1')">Copy</button>
+    </div>
+
+    <div class="copy-item">
+        <span id="closing2"></span>
+        <button onclick="copyText('closing2')">Copy</button>
+    </div>
+
+    <div class="copy-item">
+        <span id="closing3"></span>
+        <button onclick="copyText('closing3')">Copy</button>
+    </div>
+
+    <div class="copy-item">
+        <span id="closing4"></span>
+        <button onclick="copyText('closing4')">Copy</button>
+    </div>
+
+</div>
+
+</main>
+
+
+<main id="imageCompiler" class="page-section">
+    <div class="template-box">
+        <div class="box-header">
+            <h2 class="box-title">Image Compiler</h2>
+        </div>
+
+        <p class="compiler-description">
+            Click an empty slot and press CTRL + V to paste an image.
+            New slots will appear automatically.
+        </p>
+
+        <div id="image-slots" class="image-slots"></div>
+
+        <div class="compiler-actions">
+            <span id="imageStatus">0 images added</span>
+            <button id="downloadPdfBtn" onclick="downloadPDF()" disabled>
+                Download PDF
+            </button>
+        </div>
+    </div>
+</main>
+
+
+
+
+<script src="script.js"></script>
+
+
+
+
 </body>
 </html>
