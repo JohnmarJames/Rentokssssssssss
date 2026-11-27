@@ -1,11 +1,17 @@
 
 const today = new Date();
 
-const currentDate =
-    `${String(today.getMonth() + 1).padStart(2, '0')}/` +
-    `${String(today.getDate()).padStart(2, '0')}/` +
-    today.getFullYear();
+const easternDate = new Date(
+    today.toLocaleString("en-US", {
+        timeZone: "America/New_York"
+    })
+);
 
+const currentDate =
+    `${String(easternDate.getMonth() + 1).padStart(2, '0')}/` +
+    `${String(easternDate.getDate()).padStart(2, '0')}/` +
+    easternDate.getFullYear();
+    
 // Get agent name
 function getAgentName() {
     return document.getElementById("agentName").value.trim();
