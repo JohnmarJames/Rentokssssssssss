@@ -42,10 +42,10 @@ function updateTemplates() {
     document.getElementById("Unable2").textContent =
         `Unable to schedule sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
 
-    document.getElementById("Unable3").textContent =
+    document.getElementById("Unable same day").textContent =
         `Unable to schedule (same day scheduling) sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
 
-    document.getElementById("Unable4").textContent =
+    document.getElementById("Unable weekend").textContent =
         `Unable to schedule (weekend scheduling) sent to planners/branch for scheduling assistance -- ${agent} -- ${currentDate} -- CASE#`;
 
     document.getElementById("WDO1").textContent =
