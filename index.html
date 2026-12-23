@@ -9,6 +9,8 @@
 </head>
 <body>
 
+
+
 <!-- TOP NAVIGATION -->
 <nav class="top-bar">
 
@@ -27,10 +29,7 @@
             <span>🖼️</span> Image Compiler
         </button>
 
-        <button class="nav-btn"
-                onclick="showSection('caseCounter', this)">
-            <span>1️⃣</span> Planners/Branch email
-        </button>
+    
 
         <button class="nav-btn"
                 onclick="showSection('heicViewer', this)">
@@ -38,6 +37,8 @@
         </button>
     </div>
 
+
+    
 </nav>
 
 
@@ -80,11 +81,9 @@
 </main>
 
 
-<main id="caseCounter" class="page-section">
 
-    <h1 class="box-title">NOT AVAILABLE AS OF THE MOMENT</h2>
 
-</main>
+
 
 <!-- COPYPASTE SECTION -->
 <main id="copypaste" class="page-section active">
@@ -225,31 +224,64 @@
 </main>
 
 
+
 <main id="imageCompiler" class="page-section">
     <div class="template-box">
         <div class="box-header">
             <h2 class="box-title">Agreement Image Compiler</h2>
         </div>
+
         <div class="box-header">
             <h3 class="box-title">For agreement pictures who are separated</h3>
         </div>
 
-
         <p class="compiler-description">
-            Click an empty slot and press CTRL + V to paste an image.
-            New slots will appear automatically.
+            Upload, drag and drop, or paste your agreement pictures.
+            Images will automatically appear in separate slots.
         </p>
 
-        <div id="image-slots" class="image-slots"></div>
+        <div class="compiler-upload-actions">
+            <input
+                type="file"
+                id="compilerImageInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+            <button type="button" id="uploadCompilerImagesBtn">
+                Upload Images
+            </button>
+
+            <span class="compiler-upload-hint">
+                You can select multiple images.
+            </span>
+        </div>
+
+        <div id="image-slots" class="image-slots">
+            <div id="compilerDropZone" class="compiler-drop-zone">
+                <div class="compiler-drop-icon">📁</div>
+                <strong>Drag and drop your pictures here</strong>
+                <p>Or click Upload Images above</p>
+                <small>You can also click an empty slot and press CTRL + V</small>
+            </div>
+        </div>
 
         <div class="compiler-actions">
             <span id="imageStatus">0 images added</span>
-            <button id="downloadPdfBtn" onclick="downloadPDF()" disabled>
+
+            <button
+                type="button"
+                id="downloadPdfBtn"
+                onclick="downloadPDF()"
+                disabled
+            >
                 Download PDF
             </button>
         </div>
     </div>
 </main>
+
 
 
 

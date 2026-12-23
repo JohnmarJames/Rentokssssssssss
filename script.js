@@ -125,10 +125,8 @@ function loadHEICLibrary() {
     heicLibraryPromise = (async () => {
 
         const sources = [
-            "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
-            "https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js",
-            "https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"
-        ];
+    "./heic2any.min.js"
+];
 
         for (const source of sources) {
 
@@ -535,113 +533,227 @@ heicPreviewContainer.addEventListener("click", event => {
 
 
 
-// IMAGE COMPILER
+
+/* =================================
+   AGREEMENT IMAGE COMPILER
+   Upload + Drag & Drop + Paste
+================================= */
 
 let pastedImages = [];
 
 const imageSlots = document.getElementById("image-slots");
+const compilerImageInput = document.getElementById("compilerImageInput");
+const uploadCompilerImagesBtn = document.getElementById("uploadCompilerImagesBtn");
 
-// Create the image slots
+
+// Open image selector
+uploadCompilerImagesBtn.addEventListener("click", () => {
+    compilerImageInput.click();
+});
+
+
+// Read an image file and convert it to a data URL
+function readCompilerImage(file) {
+    return new Promise((resolve, reject) => {
+        if (!file.type.startsWith("image/")) {
+            reject(new Error("Invalid image file."));
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Unable to read image."));
+
+        reader.readAsDataURL(file);
+    });
+}
+
+
+// Add uploaded or dropped images
+async function addCompilerImages(files) {
+    const imageFiles = Array.from(files).filter(file =>
+        file.type.startsWith("image/")
+    );
+
+    if (imageFiles.length === 0) {
+        alert("Please select valid image files.");
+        return;
+    }
+
+    let addedCount = 0;
+
+    for (const file of imageFiles) {
+        try {
+            const imageData = await readCompilerImage(file);
+
+            pastedImages.push(imageData);
+            addedCount++;
+
+        } catch (error) {
+            console.error("Image upload error:", error);
+        }
+    }
+
+    renderImageSlots();
+
+    if (addedCount === 0) {
+        alert("Unable to load the selected images.");
+    }
+}
+
+
+// Handle file selection
+compilerImageInput.addEventListener("change", async event => {
+    await addCompilerImages(event.target.files);
+
+    // Allow selecting the same file again
+    compilerImageInput.value = "";
+});
+
+
+// Drag and drop
+imageSlots.addEventListener("dragenter", event => {
+    event.preventDefault();
+    imageSlots.classList.add("compiler-dragging");
+});
+
+imageSlots.addEventListener("dragover", event => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+    imageSlots.classList.add("compiler-dragging");
+});
+
+imageSlots.addEventListener("dragleave", event => {
+    if (!imageSlots.contains(event.relatedTarget)) {
+        imageSlots.classList.remove("compiler-dragging");
+    }
+});
+
+imageSlots.addEventListener("drop", async event => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    imageSlots.classList.remove("compiler-dragging");
+
+    const files = event.dataTransfer.files;
+
+    if (files && files.length > 0) {
+        await addCompilerImages(files);
+    }
+});
+
+
+// Render image slots
 function renderImageSlots() {
     imageSlots.innerHTML = "";
 
-    // Display all pasted images
+    // Display uploaded images
     pastedImages.forEach((image, index) => {
         const slot = document.createElement("div");
         slot.className = "image-slot";
 
-        slot.innerHTML = `
-            <h3>Image ${index + 1}</h3>
+        const heading = document.createElement("h3");
+        heading.textContent = `Image ${index + 1}`;
 
-            <div class="paste-area">
-                <img class="preview-image" src="${image}" alt="Image ${index + 1}">
-            </div>
+        const pasteArea = document.createElement("div");
+        pasteArea.className = "paste-area";
 
-            <button class="clear-btn" data-remove="${index}">
-                Remove Image
-            </button>
-        `;
+        const preview = document.createElement("img");
+        preview.className = "preview-image";
+        preview.src = image;
+        preview.alt = `Agreement Image ${index + 1}`;
 
+        pasteArea.appendChild(preview);
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "clear-btn";
+        removeButton.dataset.remove = index;
+        removeButton.textContent = "Remove Image";
+
+        slot.append(heading, pasteArea, removeButton);
         imageSlots.appendChild(slot);
     });
 
-    // Always display one additional empty slot
+    // Always show one empty slot
     const nextSlot = document.createElement("div");
     nextSlot.className = "image-slot";
 
-    nextSlot.innerHTML = `
-        <h3>Image ${pastedImages.length + 1}</h3>
+    const nextHeading = document.createElement("h3");
+    nextHeading.textContent = `Image ${pastedImages.length + 1}`;
 
-        <div class="paste-area" tabindex="0">
-            <div class="placeholder">
-                <span>📋</span>
-                <p>Click here and paste your image</p>
-                <small>CTRL + V</small>
-            </div>
-        </div>
+    const nextPasteArea = document.createElement("div");
+    nextPasteArea.className = "paste-area";
+    nextPasteArea.tabIndex = 0;
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "placeholder";
+
+    placeholder.innerHTML = `
+        <span>📋</span>
+        <p>Click here and paste an image</p>
+        <small>CTRL + V</small>
     `;
 
+    nextPasteArea.appendChild(placeholder);
+
+    nextSlot.append(nextHeading, nextPasteArea);
     imageSlots.appendChild(nextSlot);
 
     updateImageStatus();
 }
 
+
 // Paste image into the selected empty slot
-imageSlots.addEventListener("paste", function(event) {
+imageSlots.addEventListener("paste", async event => {
     const activeSlot = document.activeElement.closest(".paste-area");
 
     if (!activeSlot || !imageSlots.contains(activeSlot)) {
         return;
     }
 
-    const items = event.clipboardData.items;
+    const items = event.clipboardData?.items;
+
+    if (!items) return;
 
     for (const item of items) {
         if (item.type.startsWith("image/")) {
             const file = item.getAsFile();
-            const reader = new FileReader();
 
-            reader.onload = function(e) {
-                pastedImages.push(e.target.result);
-                renderImageSlots();
+            if (file) {
+                event.preventDefault();
+                await addCompilerImages([file]);
+            }
 
-                // Focus the next empty slot
-                const emptySlot = imageSlots.querySelector(
-                    ".image-slot:last-child .paste-area"
-                );
-
-                emptySlot.focus();
-            };
-
-            reader.readAsDataURL(file);
-            event.preventDefault();
             break;
         }
     }
 });
 
-// Focus the paste area when clicked
-imageSlots.addEventListener("click", function(event) {
+
+// Focus empty slot when clicked
+imageSlots.addEventListener("click", event => {
     const pasteArea = event.target.closest(".paste-area");
 
     if (pasteArea) {
         pasteArea.focus();
     }
-});
 
-// Remove an image
-imageSlots.addEventListener("click", function(event) {
+    // Remove image
     const removeButton = event.target.closest("[data-remove]");
 
     if (removeButton) {
         const index = Number(removeButton.dataset.remove);
 
         pastedImages.splice(index, 1);
+
         renderImageSlots();
     }
 });
 
-// Update image count and download button
+
+// Update image count and button
 function updateImageStatus() {
     document.getElementById("imageStatus").textContent =
         `${pastedImages.length} image(s) added`;
@@ -651,19 +763,15 @@ function updateImageStatus() {
 }
 
 
-// LOAD PDF LIBRARY AUTOMATICALLY
+// Load jsPDF
 async function loadJsPDF() {
-
-    // Check if already loaded
     if (window.jspdf && window.jspdf.jsPDF) {
         return window.jspdf.jsPDF;
     }
 
-    // Try different CDN sources
     const sources = [
-        "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js",
-        "https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"
-    ];
+    "./jspdf.umd.min.js"
+];
 
     for (const source of sources) {
         try {
@@ -682,7 +790,7 @@ async function loadJsPDF() {
             }
 
         } catch (error) {
-            console.log("Could not load PDF library from:", source);
+            console.warn("Could not load PDF library:", source);
         }
     }
 
@@ -690,28 +798,64 @@ async function loadJsPDF() {
 }
 
 
-// Download all images as PDF
-async function downloadPDF() {
+// Compress an image before adding it to PDF
+function compressImageForPDF(imageData, maxDimension = 1800, quality = 0.68) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
 
+        img.onload = () => {
+            const scale = Math.min(
+                1,
+                maxDimension / Math.max(img.naturalWidth, img.naturalHeight)
+            );
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+
+            const context = canvas.getContext("2d");
+
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            // JPEG compression significantly reduces photo file sizes
+            const compressedData = canvas.toDataURL("image/jpeg", quality);
+
+            resolve({
+                data: compressedData,
+                width: canvas.width,
+                height: canvas.height
+            });
+        };
+
+        img.onerror = () => reject(new Error("Unable to process an image."));
+        img.src = imageData;
+    });
+}
+
+
+// Download compressed PDF
+async function downloadPDF() {
     if (pastedImages.length === 0) {
-        alert("Please paste at least one image.");
+        alert("Please add at least one image.");
         return;
     }
 
     const downloadButton = document.getElementById("downloadPdfBtn");
 
     downloadButton.disabled = true;
-    downloadButton.textContent = "Preparing PDF...";
+    downloadButton.textContent = "Compressing images...";
 
     try {
-
-        // Load PDF library
         const jsPDF = await loadJsPDF();
 
         const pdf = new jsPDF({
             orientation: "portrait",
             unit: "mm",
-            format: "a4"
+            format: "a4",
+            compress: true
         });
 
         const pageWidth = 210;
@@ -719,14 +863,14 @@ async function downloadPDF() {
         const margin = 10;
 
         for (let index = 0; index < pastedImages.length; index++) {
+            downloadButton.textContent =
+                `Processing ${index + 1} of ${pastedImages.length}...`;
 
-            const img = new Image();
-
-            await new Promise((resolve, reject) => {
-                img.onload = resolve;
-                img.onerror = reject;
-                img.src = pastedImages[index];
-            });
+            const compressed = await compressImageForPDF(
+                pastedImages[index],
+                1800,
+                0.68
+            );
 
             if (index > 0) {
                 pdf.addPage();
@@ -736,61 +880,55 @@ async function downloadPDF() {
             const maxHeight = pageHeight - margin * 2;
 
             const ratio = Math.min(
-                maxWidth / img.naturalWidth,
-                maxHeight / img.naturalHeight
+                maxWidth / compressed.width,
+                maxHeight / compressed.height
             );
 
-            const finalWidth = img.naturalWidth * ratio;
-            const finalHeight = img.naturalHeight * ratio;
+            const finalWidth = compressed.width * ratio;
+            const finalHeight = compressed.height * ratio;
 
             const x = (pageWidth - finalWidth) / 2;
             const y = (pageHeight - finalHeight) / 2;
 
-            const canvas = document.createElement("canvas");
-
-            canvas.width = img.naturalWidth;
-            canvas.height = img.naturalHeight;
-
-            canvas.getContext("2d").drawImage(img, 0, 0);
-
-            const pngData = canvas.toDataURL("image/png");
-
             pdf.addImage(
-                pngData,
-                "PNG",
+                compressed.data,
+                "JPEG",
                 x,
                 y,
                 finalWidth,
-                finalHeight
+                finalHeight,
+                undefined,
+                "FAST"
             );
         }
 
         pdf.save("Agreement.pdf");
 
     } catch (error) {
-
         console.error("PDF Error:", error);
 
         alert(
-            "Unable to create PDF. Please check your internet connection and try again."
+            "Unable to create PDF. Please try again and check your internet connection."
         );
 
     } finally {
-
         downloadButton.disabled = pastedImages.length === 0;
         downloadButton.textContent = "Download PDF";
-
     }
 }
 
 
-// Start with one empty slot
+// Start with one empty image slot
 renderImageSlots();
 
+/* =================================
+   COPYPASTE INITIALIZATION
+================================= */
 
+const agentNameInput = document.getElementById("agentName");
 
-// Update automatically when typing
-document.getElementById("agentName").addEventListener("input", updateTemplates);
+if (agentNameInput) {
+    agentNameInput.addEventListener("input", updateTemplates);
+    updateTemplates();
+}
 
-// Initial generation
-updateTemplates();

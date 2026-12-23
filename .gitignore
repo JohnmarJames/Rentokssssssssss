@@ -1,0 +1,25 @@
+
+# Node.js dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Confidential business data
+csc_data.js
+planners_data.js
+converted (1).js
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
