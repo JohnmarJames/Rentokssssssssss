@@ -1,1 +1,1121 @@
-<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>NBO Sales Entry Workspace</title><link rel="stylesheet" href="style.css"></head><body><header class="sticky-header"><div class="top-bar"><button type="button" class="icon-button" id="menuToggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="true">☰</button><div class="logo"><span>NBO</span> Workspace</div><span class="top-clock" id="topClock"></span><button type="button" id="awakeToggle" class="header-button" aria-pressed="false">Stay Awake</button><button type="button" id="themeToggle" class="icon-button" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">☀</button></div><div class="daily-tracker" id="dailyTracker"><div class="tracker-main"><div class="tracker-info"><span class="tracker-label">Daily cases</span><div class="tracker-count"><span id="dailyCaseCount">0</span><span class="tracker-separator">/</span><span id="dailyCaseTarget">20</span></div></div><div class="tracker-progress"><div class="tracker-progress-track" role="progressbar" aria-label="Daily case progress" aria-valuemin="0" aria-valuemax="100" id="progressBar"><div class="tracker-progress-fill" id="dailyProgressFill"></div></div><span id="dailyProgressPercent">0%</span></div><div class="tracker-actions"><button type="button" class="tracker-btn" onclick="changeDailyCount(-1)" aria-label="Subtract case">−</button><button type="button" class="tracker-btn tracker-add primary" onclick="changeDailyCount(1)">+ Add case</button><button type="button" class="tracker-btn tracker-reset" onclick="resetDailyCount()" title="Reset daily count" aria-label="Reset daily count">↻</button></div></div><p id="remainingLabel" class="tracker-remaining"></p></div></header><div class="workspace-grid"><aside id="sidebar" class="sidebar"><nav class="nav-links" aria-label="Workspace navigation"><button type="button" class="nav-btn " data-section="overview" onclick="showSection('overview', this)" title="Overview"><span class="nav-icon" aria-hidden="true">◫</span><span class="nav-label">Overview</span></button><button type="button" class="nav-btn active" data-section="copypaste" onclick="showSection('copypaste', this)" title="CopyPaste"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">CopyPaste</span></button><button type="button" class="nav-btn " data-section="caseLog" onclick="showSection('caseLog', this)" title="Case Log"><span class="nav-icon" aria-hidden="true">☷</span><span class="nav-label">Case Log</span></button><button type="button" class="nav-btn " data-section="notes" onclick="showSection('notes', this)" title="Notes"><span class="nav-icon" aria-hidden="true">▧</span><span class="nav-label">Notes</span></button><button type="button" class="nav-btn " data-section="imageCompiler" onclick="showSection('imageCompiler', this)" title="Image Compiler"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">Image Compiler</span></button><button type="button" class="nav-btn " data-section="heicViewer" onclick="showSection('heicViewer', this)" title="HEIC Viewer"><span class="nav-icon" aria-hidden="true">▧</span><span class="nav-label">HEIC Viewer</span></button><button type="button" class="nav-btn " data-section="pdfTools" onclick="showSection('pdfTools', this)" title="PDF Tools"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">PDF Tools</span></button><button type="button" class="nav-btn " data-section="timeZones" onclick="showSection('timeZones', this)" title="US Time Zones"><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-label">US Time Zones</span></button><button type="button" class="nav-btn " data-section="shiftAssistant" onclick="showSection('shiftAssistant', this)" title="Shift Assistant"><span class="nav-icon" aria-hidden="true">◴</span><span class="nav-label">Shift Assistant</span></button><button type="button" class="nav-btn " data-section="settings" onclick="showSection('settings', this)" title="Settings"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Settings</span></button></nav></aside><div class="workspace-content" id="workspaceContent"><section id="overview" class="page-section "><div class="page-heading"><h1>Overview</h1></div><div class="template-box"><div class="box-header"><div><h2 id="greeting">Your shift</h2><p id="overviewDate" class="muted"></p></div><button type="button" data-go="caseLog" class="primary">Open case log</button></div><div class="metric-grid"><div class="metric"><span>Cases completed</span><strong id="metricCount">0</strong></div><div class="metric"><span>Remaining</span><strong id="metricRemaining">20</strong></div><div class="metric"><span>Cases per hour</span><strong id="metricRate">—</strong></div><div class="metric"><span>Average per case</span><strong id="metricAverage">—</strong></div><div class="metric"><span>Shift remaining</span><strong id="metricShift">—</strong></div></div></div><div class="template-box"><h2>Hourly productivity</h2><p class="muted">Net cases recorded this shift, grouped by elapsed hour.</p><div id="hourlyChart" class="hourly-chart"></div></div><div class="template-box"><h2>Shift history</h2><p class="muted">Only dates, aggregate counts, targets and durations are saved.</p><div id="historyList"></div></div></section><section id="copypaste" class="page-section active"><div class="page-heading"><h1>CopyPaste</h1></div><div class="template-box"><div class="box-header"><h2>PestPac CopyPaste</h2><div class="name-input"><label for="agentName">Agent name</label><input id="agentName" value="INTJMUNAR" type="text" autocomplete="off"></div></div><h3 class="group-heading">Confirmation of entry</h3><div class="copy-item"><span id="scheduled"></span><button type="button" onclick="copyText('scheduled')">Copy</button></div><div class="copy-item"><span id="scheduled prior"></span><button type="button" onclick="copyText('scheduled prior')">Copy</button></div><div class="copy-item"><span id="PlacedToday"></span><button type="button" onclick="copyText('PlacedToday')">Copy</button></div><div class="copy-item"><span id="PlacedPast"></span><button type="button" onclick="copyText('PlacedPast')">Copy</button></div><h3 class="group-heading">WDIR</h3><div class="copy-item"><span id="WDO1"></span><button type="button" onclick="copyText('WDO1')">Copy</button></div><div class="copy-item"><span id="WDO2"></span><button type="button" onclick="copyText('WDO2')">Copy</button></div><h3 class="group-heading">PESTPAC ID</h3><div class="copy-item"><span id="INT"></span><button type="button" onclick="copyText('INT')">Copy</button></div><h3 class="group-heading">Scheduling Assistance</h3><div class="copy-item"><span id="Unable1"></span><button type="button" onclick="copyText('Unable1')">Copy</button></div><div class="copy-item"><span id="Unable2"></span><button type="button" onclick="copyText('Unable2')">Copy</button></div><div class="copy-item"><span id="Unable same day"></span><button type="button" onclick="copyText('Unable same day')">Copy</button></div><div class="copy-item"><span id="Unable weekend"></span><button type="button" onclick="copyText('Unable weekend')">Copy</button></div></div><div class="template-box"><h2>Salesforce CopyPaste</h2><div class="copy-item"><span id="weekend"></span><button type="button" onclick="copyText('weekend')">Copy</button></div><div class="copy-item"><span id="same-day"></span><button type="button" onclick="copyText('same-day')">Copy</button></div></div><div class="template-box"><h2>Salesforce Closing CopyPaste</h2><div class="copy-item"><span id="closing1"></span><button type="button" onclick="copyText('closing1')">Copy</button></div><div class="copy-item"><span id="closing2"></span><button type="button" onclick="copyText('closing2')">Copy</button></div><div class="copy-item"><span id="closing3"></span><button type="button" onclick="copyText('closing3')">Copy</button></div><div class="copy-item"><span id="closing4"></span><button type="button" onclick="copyText('closing4')">Copy</button></div></div><div class="template-box"><div class="box-header"><h2>Custom templates</h2><button id="newTemplate" type="button" class="primary">New template</button></div><p class="muted">Use {agent} and {date} to insert your agent name and Eastern date. Save only generic templates.</p><div id="customTemplates"></div><form id="templateForm" hidden><label>Template title<input id="templateTitle" required maxlength="80"></label><label>Template text<textarea id="templateBody" required rows="4"></textarea></label><div class="actions"><button type="submit" class="primary">Save template</button><button type="button" id="cancelTemplate">Cancel</button></div></form></div></section><section id="caseLog" class="page-section "><div class="page-heading"><h1>Case Log</h1></div><div class="template-box"><div class="box-header"><h2>Case entries</h2><span id="caseSummary" class="muted"></span></div><p class="muted">Case numbers may repeat, but each distinct number counts once in this session. Descriptions are optional. Entries disappear on refresh; copy them to an approved destination first.</p><div class="actions wrap"><button id="addRows" type="button">+ 10 rows</button><button id="undoCase" type="button">Undo</button><button id="newShift" type="button" class="danger">Start new shift</button><a class="button-link" href="https://keep.google.com/" target="_blank" rel="noopener noreferrer">Open Google Keep ↗</a></div><div class="bulk-area"><label for="bulkCases">Bulk paste case numbers (one per line, or tab-separated description)</label><textarea id="bulkCases" rows="3" autocomplete="off" spellcheck="false"></textarea><button id="importCases" type="button">Add pasted cases</button></div><div class="case-table" role="table" aria-label="Case log"><div class="case-row case-head" role="row"><span>#</span><span>Case number</span><span>Description (optional)</span><span>Actions</span></div><div id="caseRows"></div></div><datalist id="descriptionOptions"></datalist><div class="actions wrap bottom-actions"><label for="copyFormat">Report format</label><select id="copyFormat"><option value="plain">Plain text</option><option value="numbered">Numbered list</option><option value="report">Daily report</option></select><button id="copyAllCases" type="button" class="primary">Copy all cases</button></div></div><div class="template-box"><h2>Description presets</h2><p class="muted">Use generic phrases only. Presets are saved in your browser.</p><div class="actions"><input id="presetInput" placeholder="e.g. Scheduling assistance"><button id="addPreset" type="button">Add preset</button></div><div id="presetList" class="actions wrap"></div></div></section><section id="notes" class="page-section "><div class="page-heading"><h1>Notes</h1></div><div class="template-box"><div class="box-header"><h2>Personal scratchpad</h2><span id="notesStatus" class="muted" role="status"></span></div><p class="muted">Saved locally as you type. Erase text to remove it. Do not enter confidential work or customer information here.</p><textarea id="notesInput" rows="16" placeholder="Write a reminder or personal note…" spellcheck="false"></textarea><div class="actions"><button id="copyNotes" type="button" class="primary">Copy notes</button></div></div></section><section id="imageCompiler" class="page-section "><div class="page-heading"><h1>Image Compiler</h1></div><div class="template-box"><h2>Agreement Image Compiler</h2><p class="compiler-description">Upload, drag and drop, or paste agreement pictures. Arrange them in order and choose a compression level before downloading.</p><div class="compiler-upload-actions"><input type="file" id="compilerImageInput" accept="image/*" multiple hidden><button type="button" id="uploadCompilerImagesBtn" class="primary">Upload images</button><label for="pdfQuality">Quality</label><select id="pdfQuality"><option value="small">Small (1200px, 55%)</option><option value="balanced" selected>Balanced (1800px, 68%)</option><option value="high">High (2500px, 88%)</option></select></div><div id="image-slots" class="image-slots"></div><div class="compiler-actions"><span id="imageStatus">0 images added</span><button type="button" id="downloadPdfBtn" onclick="downloadPDF()" class="primary" disabled>Download PDF</button></div></div></section><section id="heicViewer" class="page-section "><div class="page-heading"><h1>HEIC Viewer</h1></div><div class="template-box"><h2>HEIC Viewer &amp; Converter</h2><p class="compiler-description">Upload HEIC or HEIF images to preview and convert them into JPG.</p><div class="heic-upload-area" id="heicUploadArea" role="button" tabindex="0"><span>▧</span><h3>Upload HEIC images</h3><p>Click to select or drag your images here</p><small>Supports .HEIC and .HEIF files</small><input type="file" id="heicInput" accept=".heic,.heif,image/heic,image/heif" multiple hidden></div><div class="heic-actions"><span id="heicStatus">0 images uploaded</span><button id="convertAllBtn" onclick="convertAllHEIC()" class="primary" disabled>Convert all to JPG</button></div><div id="heicPreviewContainer" class="heic-preview-container"></div></div></section><section id="pdfTools" class="page-section "><div class="page-heading"><h1>PDF Tools</h1></div><div class="template-box"><h2>Merge &amp; rearrange PDF pages</h2><p class="muted">Select PDF files, then move or remove individual pages before exporting. Password-protected PDFs are not supported.</p><div class="actions wrap"><input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple><button id="mergePdf" type="button" class="primary" disabled>Download merged PDF</button><button id="clearPdf" type="button">Clear list</button></div><p id="pdfStatus" role="status" class="muted"></p><ol id="pdfPageList" class="pdf-page-list"></ol></div></section><section id="timeZones" class="page-section "><div class="page-heading"><h1>US Time Zones</h1></div><div class="template-box"><div id="clockGrid" class="clock-grid"></div></div><div class="template-box"><h2>Time zone converter</h2><div class="field-grid"><label>Source zone<select id="zoneFrom"></select></label><label>Date and time<input id="zoneDateTime" type="datetime-local"></label><label>Destination zone<select id="zoneTo"></select></label></div><div class="actions"><button id="convertZone" type="button" class="primary">Convert time</button><button id="zoneNow" type="button">Use current time</button></div><p id="zoneResult" class="result" role="status"></p></div></section><section id="shiftAssistant" class="page-section "><div class="page-heading"><h1>Shift Assistant</h1></div><div class="template-box"><div class="box-header"><h2>Shift schedule</h2><span id="shiftStatus" class="muted"></span></div><div class="field-grid"><label>Start date and time<input type="datetime-local" id="shiftStart"></label><label>Duration (hours)<input type="number" id="shiftHours" min="0.5" max="24" step="0.5" value="9"></label></div><div class="actions"><button id="startShift" type="button" class="primary">Save shift schedule</button><button id="startNow" type="button">Start now</button></div><div class="countdown" id="shiftCountdown">—</div><div class="progress-track"><div id="shiftProgress" class="progress-fill"></div></div></div><div class="template-box"><h2>Break &amp; lunch timer</h2><div class="actions wrap"><button data-break="15" type="button">15 min break</button><button data-break="30" type="button">30 min break</button><button data-break="60" type="button">60 min lunch</button><input id="customBreak" type="number" min="1" max="180" value="15" aria-label="Custom minutes"><button id="startBreak" type="button">Start custom</button><button id="stopBreak" type="button">Stop timer</button></div><div id="breakCountdown" class="countdown">00:00</div><label class="check-label"><input type="checkbox" id="breakReminder"> Show system notification when timer ends (if allowed)</label><p id="breakStatus" role="status" class="muted"></p></div><div class="template-box"><h2>Stay Awake</h2><p class="muted">Uses the browser screen wake lock while this page is visible. It does not simulate activity or override company idle or lock policies.</p><button id="awakePage" type="button">Enable Stay Awake</button><p id="awakeStatus" role="status" class="muted"></p></div></section><section id="settings" class="page-section "><div class="page-heading"><h1>Settings</h1></div><div class="template-box"><h2>Preferences</h2><div class="field-grid"><label>Default agent name<input id="settingAgent" maxlength="80"></label><label>Daily case target<input id="settingTarget" type="number" min="1" max="9999"></label><label>Preferred clock zone<select id="settingZone"></select></label><label>Theme<select id="settingTheme"><option value="dark">Modern dark</option><option value="light">Light</option></select></label><label>Layout density<select id="settingDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label></div><div class="actions"><button id="saveSettings" type="button" class="primary">Save preferences</button></div></div><div class="template-box"><h2>Backup preferences</h2><p class="muted">Exports display preferences only, not cases, notes, templates, images or productivity history.</p><div class="actions wrap"><button id="exportPrefs" type="button">Export preferences</button><button id="importPrefs" type="button">Import preferences</button><input type="file" id="prefsFile" accept=".json,application/json" hidden></div></div><div class="template-box"><h2>Local data</h2><p class="muted">Counts, general notes, preferences, generic presets and custom templates remain in this browser. Case entries and uploaded documents are not persisted. Storage is not encrypted, and data does not sync across devices. Use this tool only with company approval.</p><button type="button" id="clearHistory" class="danger">Clear shift history</button></div></section></div></div><div id="toast" role="status" aria-live="polite"></div><dialog id="editImageDialog"><form method="dialog"><div class="box-header"><h2>Crop image</h2><button type="submit" aria-label="Close">×</button></div></form><p class="muted">Set crop margins in percentages. Preview updates as you edit.</p><div class="crop-preview"><img id="cropPreview" alt="Crop preview"></div><div class="field-grid"><label>Left %<input id="cropLeft" type="number" min="0" max="90" value="0"></label><label>Top %<input id="cropTop" type="number" min="0" max="90" value="0"></label><label>Right %<input id="cropRight" type="number" min="0" max="90" value="0"></label><label>Bottom %<input id="cropBottom" type="number" min="0" max="90" value="0"></label></div><button id="applyCrop" type="button" class="primary">Apply crop</button></dialog><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="dark light">
+        <title>NBO Sales Entry Workspace</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            /* Clock styles are limited to the time zone page. */
+            #timeZones { container-type: inline-size; }
+            #timeZones .zone-heading, #timeZones .zone-tools, #timeZones .zone-top,
+            #timeZones .zone-footer, #timeZones .zone-reference {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            #timeZones .zone-heading { flex-wrap: wrap; margin-bottom: 18px; }
+            #timeZones .zone-reference { font-size: 13px; color: var(--muted); }
+            #timeZones .zone-reference strong { font-size: 18px; color: var(--text); font-variant-numeric: tabular-nums; }
+            #timeZones .zone-reference::before {
+                content: "";
+                width: 7px;
+                height: 7px;
+                background: var(--success);
+                border-radius: 50%;
+            }
+            #timeZones .zone-tools { margin: 0 0 14px; flex-wrap: wrap; }
+            #zoneSearch { width: min(100%, 380px); background: var(--panel); }
+            #clockGrid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                align-items: start;
+                margin-bottom: 18px;
+                gap: 14px;
+            }
+            #clockGrid .clock-card {
+                --tone: var(--accent);
+                background: var(--panel);
+                border-radius: 14px;
+                padding: 16px;
+                box-shadow: var(--shadow);
+                min-width: 0;
+            }
+            #clockGrid .clock-card.daytime { --tone: #f5b955; }
+            [data-theme="light"] #clockGrid .clock-card.daytime { --tone: #a45605; }
+            #clockGrid .clock-card.preferred { border-color: var(--accent); }
+            #clockGrid h2 { font-size: 16px; }
+            #clockGrid .zone-top span { font-size: 12px; color: var(--muted); }
+            #clockGrid strong {
+                font-size: clamp(23px, 2.55cqw, 31px);
+                font-weight: 650;
+                letter-spacing: -.04em;
+                margin: 14px 0 0;
+                line-height: 1.3;
+                white-space: nowrap;
+            }
+            #clockGrid small { font-size: 12px; }
+            #clockGrid .zone-footer {
+                border-top: 1px solid var(--border);
+                padding-top: 11px;
+                margin-top: 14px;
+                font-size: 12px;
+            }
+            #clockGrid .zone-footer button {
+                color: var(--accent);
+                background: transparent;
+                border: 0;
+                padding: 0;
+                min-height: 27px;
+                font-size: inherit;
+            }
+            #clockGrid .zone-footer button:hover { text-decoration: underline; }
+            #clockGrid .zone-footer .offset { color: var(--muted); }
+            #clockGrid .areas { font-size: 13px; margin-top: 12px; }
+            #clockGrid .areas p { margin: 4px 0 12px; color: var(--muted); }
+            #clockGrid .areas p:last-child { margin-bottom: 0; }
+            #clockGrid .dial {
+                flex: none;
+                width: 46px;
+                height: 46px;
+                color: var(--tone);
+                border-radius: 50%;
+                position: relative;
+                background: color-mix(in srgb, currentColor 10%, var(--panel));
+                box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+            }
+            #clockGrid .dial::before {
+                content: "";
+                position: absolute;
+                inset: 3px;
+                border-radius: 50%;
+                background: repeating-conic-gradient(from -2deg, currentColor 0 4deg, transparent 4deg 30deg);
+                mask: radial-gradient(circle, transparent 59%, black 61%);
+            }
+            #clockGrid .dial i {
+                position: absolute;
+                left: 22px;
+                bottom: 22px;
+                width: 2px;
+                border-radius: 3px;
+                height: 11px;
+                transform-origin: 50% 100%;
+                background: currentColor;
+            }
+            #clockGrid .dial i:last-child { height: 16px; }
+            #timeZones .result:empty { display: none; }
+            @container (max-width: 930px) {
+                #clockGrid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            }
+            @container (max-width: 480px) {
+                #clockGrid { grid-template-columns: 1fr; }
+                #timeZones .zone-tools { align-items: stretch; flex-direction: column; }
+                #zoneSearch { width: 100%; }
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- STICKY HEADER • Shared across all pages -->
+        <header class="sticky-header">
+            <div class="top-bar">
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                    aria-expanded="true"
+                >
+                    ☰
+                </button>
+                <div class="logo">
+                    <span>NBO</span>
+                    Workspace
+                </div>
+                <span class="top-clock" id="topClock"></span>
+                <button type="button" id="awakeToggle" class="header-button" aria-pressed="false">
+                    Stay Awake
+                </button>
+                <button
+                    type="button"
+                    id="themeToggle"
+                    class="icon-button"
+                    title="Toggle light/dark mode"
+                    aria-label="Toggle light/dark mode"
+                >
+                    ☀
+                </button>
+            </div>
+
+            <!-- DAILY CASE TRACKER -->
+            <div class="daily-tracker" id="dailyTracker">
+                <div class="tracker-main">
+                    <div class="tracker-info">
+                        <span class="tracker-label">Daily cases</span>
+                        <div class="tracker-count">
+                            <span id="dailyCaseCount">0</span>
+                            <span class="tracker-separator">/</span>
+                            <span id="dailyCaseTarget">20</span>
+                        </div>
+                    </div>
+                    <div class="tracker-progress">
+                        <div
+                            class="tracker-progress-track"
+                            role="progressbar"
+                            aria-label="Daily case progress"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            id="progressBar"
+                        >
+                            <div class="tracker-progress-fill" id="dailyProgressFill"></div>
+                        </div>
+                        <span id="dailyProgressPercent">0%</span>
+                    </div>
+                    <div class="tracker-actions">
+                        <button
+                            type="button"
+                            class="tracker-btn"
+                            onclick="changeDailyCount(-1)"
+                            aria-label="Subtract case"
+                        >
+                            −
+                        </button>
+                        <button
+                            type="button"
+                            class="tracker-btn tracker-add primary"
+                            onclick="changeDailyCount(1)"
+                        >
+                            + Add case
+                        </button>
+                        <button
+                            type="button"
+                            class="tracker-btn tracker-reset"
+                            onclick="resetDailyCount()"
+                            title="Reset daily count"
+                            aria-label="Reset daily count"
+                        >
+                            ↻
+                        </button>
+                    </div>
+                </div>
+                <p id="remainingLabel" class="tracker-remaining"></p>
+            </div>
+        </header>
+        <div class="workspace-grid">
+
+            <!-- SIDEBAR NAVIGATION • Match data-section to the page ID. -->
+            <aside id="sidebar" class="sidebar">
+                <nav class="nav-links" aria-label="Workspace navigation">
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="overview"
+                        onclick="showSection('overview', this)"
+                        title="Overview"
+                    >
+                        <span class="nav-icon" aria-hidden="true">◫</span>
+                        <span class="nav-label">Overview</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn active"
+                        data-section="copypaste"
+                        onclick="showSection('copypaste', this)"
+                        title="CopyPaste"
+                    >
+                        <span class="nav-icon" aria-hidden="true">▤</span>
+                        <span class="nav-label">CopyPaste</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="caseLog"
+                        onclick="showSection('caseLog', this)"
+                        title="Case Log"
+                    >
+                        <span class="nav-icon" aria-hidden="true">☷</span>
+                        <span class="nav-label">Case Log</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="notes"
+                        onclick="showSection('notes', this)"
+                        title="Notes"
+                    >
+                        <span class="nav-icon" aria-hidden="true">▧</span>
+                        <span class="nav-label">Notes</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="imageCompiler"
+                        onclick="showSection('imageCompiler', this)"
+                        title="Image Compiler"
+                    >
+                        <span class="nav-icon" aria-hidden="true">▣</span>
+                        <span class="nav-label">Image Compiler</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="heicViewer"
+                        onclick="showSection('heicViewer', this)"
+                        title="HEIC Viewer"
+                    >
+                        <span class="nav-icon" aria-hidden="true">▧</span>
+                        <span class="nav-label">HEIC Viewer</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="pdfTools"
+                        onclick="showSection('pdfTools', this)"
+                        title="PDF Tools"
+                    >
+                        <span class="nav-icon" aria-hidden="true">▤</span>
+                        <span class="nav-label">PDF Tools</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="timeZones"
+                        onclick="showSection('timeZones', this)"
+                        title="US Time Zones"
+                    >
+                        <span class="nav-icon" aria-hidden="true">◷</span>
+                        <span class="nav-label">US Time Zones</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="shiftAssistant"
+                        onclick="showSection('shiftAssistant', this)"
+                        title="Shift Assistant"
+                    >
+                        <span class="nav-icon" aria-hidden="true">◴</span>
+                        <span class="nav-label">Shift Assistant</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="nav-btn "
+                        data-section="settings"
+                        onclick="showSection('settings', this)"
+                        title="Settings"
+                    >
+                        <span class="nav-icon" aria-hidden="true">⚙</span>
+                        <span class="nav-label">Settings</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- SCROLLABLE WORKSPACE CONTENT -->
+            <div class="workspace-content" id="workspaceContent">
+
+                <!-- 01. OVERVIEW -->
+                <section id="overview" class="page-section ">
+                    <div class="page-heading">
+                        <h1>Overview</h1>
+                    </div>
+
+                    <!-- YOUR SHIFT -->
+                    <div class="template-box">
+                        <div class="box-header">
+                            <div>
+                                <h2 id="greeting">Your shift</h2>
+                                <p id="overviewDate" class="muted"></p>
+                            </div>
+                            <button type="button" data-go="caseLog" class="primary">Open case log</button>
+                        </div>
+                        <div class="metric-grid">
+                            <div class="metric">
+                                <span>Cases completed</span>
+                                <strong id="metricCount">0</strong>
+                            </div>
+                            <div class="metric">
+                                <span>Remaining</span>
+                                <strong id="metricRemaining">20</strong>
+                            </div>
+                            <div class="metric">
+                                <span>Cases per hour</span>
+                                <strong id="metricRate">—</strong>
+                            </div>
+                            <div class="metric">
+                                <span>Average per case</span>
+                                <strong id="metricAverage">—</strong>
+                            </div>
+                            <div class="metric">
+                                <span>Shift remaining</span>
+                                <strong id="metricShift">—</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HOURLY PRODUCTIVITY -->
+                    <div class="template-box">
+                        <h2>Hourly productivity</h2>
+                        <p class="muted">Net cases recorded this shift, grouped by elapsed hour.</p>
+                        <div id="hourlyChart" class="hourly-chart"></div>
+                    </div>
+
+                    <!-- SHIFT HISTORY -->
+                    <div class="template-box">
+                        <h2>Shift history</h2>
+                        <p class="muted">Only dates, aggregate counts, targets and durations are saved.</p>
+                        <div id="historyList"></div>
+                    </div>
+                </section>
+
+                <!-- 02. COPYPASTE -->
+                <section id="copypaste" class="page-section active">
+                    <div class="page-heading">
+                        <h1>CopyPaste</h1>
+                    </div>
+
+                    <!-- PESTPAC COPYPASTE -->
+                    <div class="template-box">
+                        <div class="box-header">
+                            <h2>PestPac CopyPaste</h2>
+                            <div class="name-input">
+                                <label for="agentName">Agent name</label>
+                                <input id="agentName" value="INTJMUNAR" type="text" autocomplete="off">
+                            </div>
+                        </div>
+                        <h3 class="group-heading">Confirmation of entry</h3>
+                        <div class="copy-item">
+                            <span id="scheduled"></span>
+                            <button type="button" onclick="copyText('scheduled')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="scheduled prior"></span>
+                            <button type="button" onclick="copyText('scheduled prior')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="PlacedToday"></span>
+                            <button type="button" onclick="copyText('PlacedToday')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="PlacedPast"></span>
+                            <button type="button" onclick="copyText('PlacedPast')">Copy</button>
+                        </div>
+                        <h3 class="group-heading">WDIR</h3>
+                        <div class="copy-item">
+                            <span id="WDO1"></span>
+                            <button type="button" onclick="copyText('WDO1')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="WDO2"></span>
+                            <button type="button" onclick="copyText('WDO2')">Copy</button>
+                        </div>
+                        <h3 class="group-heading">PESTPAC ID</h3>
+                        <div class="copy-item">
+                            <span id="INT"></span>
+                            <button type="button" onclick="copyText('INT')">Copy</button>
+                        </div>
+                        <h3 class="group-heading">Scheduling Assistance</h3>
+                        <div class="copy-item">
+                            <span id="Unable1"></span>
+                            <button type="button" onclick="copyText('Unable1')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="Unable2"></span>
+                            <button type="button" onclick="copyText('Unable2')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="Unable same day"></span>
+                            <button type="button" onclick="copyText('Unable same day')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="Unable weekend"></span>
+                            <button type="button" onclick="copyText('Unable weekend')">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- SALESFORCE COPYPASTE -->
+                    <div class="template-box">
+                        <h2>Salesforce CopyPaste</h2>
+                        <div class="copy-item">
+                            <span id="weekend"></span>
+                            <button type="button" onclick="copyText('weekend')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="same-day"></span>
+                            <button type="button" onclick="copyText('same-day')">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- SALESFORCE CLOSING COPYPASTE -->
+                    <div class="template-box">
+                        <h2>Salesforce Closing CopyPaste</h2>
+                        <div class="copy-item">
+                            <span id="closing1"></span>
+                            <button type="button" onclick="copyText('closing1')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="closing2"></span>
+                            <button type="button" onclick="copyText('closing2')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="closing3"></span>
+                            <button type="button" onclick="copyText('closing3')">Copy</button>
+                        </div>
+                        <div class="copy-item">
+                            <span id="closing4"></span>
+                            <button type="button" onclick="copyText('closing4')">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- CUSTOM TEMPLATES -->
+                    <div class="template-box">
+                        <div class="box-header">
+                            <h2>Custom templates</h2>
+                            <button id="newTemplate" type="button" class="primary">New template</button>
+                        </div>
+                        <p class="muted">
+                            Use {agent} and {date} to insert your agent name and Eastern date. Save only generic templates.
+                        </p>
+                        <div id="customTemplates"></div>
+                        <form id="templateForm" hidden>
+                            <label>
+                                Template title
+                                <input id="templateTitle" required maxlength="80">
+                            </label>
+                            <label>
+                                Template text
+                                <textarea id="templateBody" required rows="4"></textarea>
+                            </label>
+                            <div class="actions">
+                                <button type="submit" class="primary">Save template</button>
+                                <button type="button" id="cancelTemplate">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 03. CASE LOG -->
+                <section id="caseLog" class="page-section ">
+                    <div class="page-heading">
+                        <h1>Case Log</h1>
+                    </div>
+
+                    <!-- CASE ENTRIES -->
+                    <div class="template-box">
+                        <div class="box-header">
+                            <h2>Case entries</h2>
+                            <span id="caseSummary" class="muted"></span>
+                        </div>
+                        <p class="muted">
+                            Case numbers may repeat, but each distinct number counts once in this session. Descriptions are optional. Entries disappear on refresh; copy them to an approved destination first.
+                        </p>
+                        <div class="actions wrap">
+                            <button id="addRows" type="button">+ 10 rows</button>
+                            <button id="undoCase" type="button">Undo</button>
+                            <button id="newShift" type="button" class="danger">Start new shift</button>
+                            <a
+                                class="button-link"
+                                href="https://keep.google.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Open Google Keep ↗
+                            </a>
+                        </div>
+                        <div class="bulk-area">
+                            <label for="bulkCases">
+                                Bulk paste case numbers (one per line, or tab-separated description)
+                            </label>
+                            <textarea id="bulkCases" rows="3" autocomplete="off" spellcheck="false"></textarea>
+                            <button id="importCases" type="button">Add pasted cases</button>
+                        </div>
+                        <div class="case-table" role="table" aria-label="Case log">
+                            <div class="case-row case-head" role="row">
+                                <span>#</span>
+                                <span>Case number</span>
+                                <span>Description (optional)</span>
+                                <span>Actions</span>
+                            </div>
+
+                            <!-- renderCases() creates the initial 25 rows. -->
+                            <div id="caseRows"></div>
+                        </div>
+                        <datalist id="descriptionOptions"></datalist>
+                        <div class="actions wrap bottom-actions">
+                            <label for="copyFormat">Report format</label>
+                            <select id="copyFormat">
+                                <option value="plain">Plain text</option>
+                                <option value="numbered">Numbered list</option>
+                                <option value="report">Daily report</option>
+                            </select>
+                            <button id="copyAllCases" type="button" class="primary">Copy all cases</button>
+                        </div>
+                    </div>
+
+                    <!-- DESCRIPTION PRESETS -->
+                    <div class="template-box">
+                        <h2>Description presets</h2>
+                        <p class="muted">Use generic phrases only. Presets are saved in your browser.</p>
+                        <div class="actions">
+                            <input id="presetInput" placeholder="e.g. Scheduling assistance">
+                            <button id="addPreset" type="button">Add preset</button>
+                        </div>
+                        <div id="presetList" class="actions wrap"></div>
+                    </div>
+                </section>
+
+                <!-- 04. NOTES -->
+                <section id="notes" class="page-section ">
+                    <div class="page-heading">
+                        <h1>Notes</h1>
+                    </div>
+
+                    <!-- PERSONAL SCRATCHPAD -->
+                    <div class="template-box">
+                        <div class="box-header">
+                            <h2>Personal scratchpad</h2>
+                            <span id="notesStatus" class="muted" role="status"></span>
+                        </div>
+                        <p class="muted">
+                            Saved locally as you type. Erase text to remove it. Do not enter confidential work or customer information here.
+                        </p>
+                        <textarea
+                            id="notesInput"
+                            rows="16"
+                            placeholder="Write a reminder or personal note…"
+                            spellcheck="false"
+                        ></textarea>
+                        <div class="actions">
+                            <button id="copyNotes" type="button" class="primary">Copy notes</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 05. IMAGE COMPILER -->
+                <section id="imageCompiler" class="page-section ">
+                    <div class="page-heading">
+                        <h1>Image Compiler</h1>
+                    </div>
+
+                    <!-- AGREEMENT IMAGE COMPILER -->
+                    <div class="template-box">
+                        <h2>Agreement Image Compiler</h2>
+                        <p class="compiler-description">
+                            Upload, drag and drop, or paste agreement pictures. Arrange them in order and choose a compression level before downloading.
+                        </p>
+                        <div class="compiler-upload-actions">
+                            <input type="file" id="compilerImageInput" accept="image/*" multiple hidden>
+                            <button type="button" id="uploadCompilerImagesBtn" class="primary">
+                                Upload images
+                            </button>
+                            <label for="pdfQuality">Quality</label>
+                            <select id="pdfQuality">
+                                <option value="small">Small (1200px, 55%)</option>
+                                <option value="balanced" selected>Balanced (1800px, 68%)</option>
+                                <option value="high">High (2500px, 88%)</option>
+                            </select>
+                        </div>
+
+                        <!-- renderImageSlots() creates image previews and controls. -->
+                        <div id="image-slots" class="image-slots"></div>
+                        <div class="compiler-actions">
+                            <span id="imageStatus">0 images added</span>
+                            <button
+                                type="button"
+                                id="downloadPdfBtn"
+                                onclick="downloadPDF()"
+                                class="primary"
+                                disabled
+                            >
+                                Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 06. HEIC VIEWER -->
+                <section id="heicViewer" class="page-section ">
+                    <div class="page-heading">
+                        <h1>HEIC Viewer</h1>
+                    </div>
+
+                    <!-- HEIC VIEWER & CONVERTER -->
+                    <div class="template-box">
+                        <h2>HEIC Viewer &amp; Converter</h2>
+                        <p class="compiler-description">
+                            Upload HEIC or HEIF images to preview and convert them into JPG.
+                        </p>
+                        <div class="heic-upload-area" id="heicUploadArea" role="button" tabindex="0">
+                            <span>▧</span>
+                            <h3>Upload HEIC images</h3>
+                            <p>Click to select or drag your images here</p>
+                            <small>Supports .HEIC and .HEIF files</small>
+                            <input
+                                type="file"
+                                id="heicInput"
+                                accept=".heic,.heif,image/heic,image/heif"
+                                multiple
+                                hidden
+                            >
+                        </div>
+                        <div class="heic-actions">
+                            <span id="heicStatus">0 images uploaded</span>
+                            <button
+                                id="convertAllBtn"
+                                onclick="convertAllHEIC()"
+                                class="primary"
+                                disabled
+                            >
+                                Convert all to JPG
+                            </button>
+                        </div>
+                        <div id="heicPreviewContainer" class="heic-preview-container"></div>
+                    </div>
+                </section>
+
+                <!-- 07. PDF TOOLS -->
+                <section id="pdfTools" class="page-section ">
+                    <div class="page-heading">
+                        <h1>PDF Tools</h1>
+                    </div>
+
+                    <!-- MERGE & REARRANGE PDF PAGES -->
+                    <div class="template-box">
+                        <h2>Merge &amp; rearrange PDF pages</h2>
+                        <p class="muted">
+                            Select PDF files, then move or remove individual pages before exporting. Password-protected PDFs are not supported.
+                        </p>
+                        <div class="actions wrap">
+                            <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple>
+                            <button id="mergePdf" type="button" class="primary" disabled>
+                                Download merged PDF
+                            </button>
+                            <button id="clearPdf" type="button">Clear list</button>
+                        </div>
+                        <p id="pdfStatus" role="status" class="muted"></p>
+                        <ol id="pdfPageList" class="pdf-page-list"></ol>
+                    </div>
+                </section>
+
+                <!-- 08. US TIME ZONES -->
+                <section id="timeZones" class="page-section ">
+                    <div class="zone-heading">
+                        <h1>US Time Zones</h1>
+                        <div class="zone-reference">
+                            Manila <strong id="manilaTime"></strong>
+                            <span id="manilaDate"></span>
+                        </div>
+                    </div>
+
+                    <div class="zone-tools">
+                        <input id="zoneSearch" type="search" autocomplete="off"
+                               aria-label="Find a state, postal abbreviation or clock city"
+                               placeholder="Find a state or abbreviation, e.g. Texas or TX">
+                        <button type="button" id="allAreas">Show all states</button>
+                    </div>
+                    <p id="zoneMatches" role="status" class="muted" hidden></p>
+                    <div id="clockGrid" class="clock-grid"></div>
+
+                    <!-- TIME ZONE CONVERTER -->
+                    <div class="template-box">
+                        <h2>Time zone converter</h2>
+                        <div class="field-grid">
+                            <label>
+                                Source zone
+                                <select id="zoneFrom"></select>
+                            </label>
+                            <label>
+                                Date and time
+                                <input id="zoneDateTime" type="datetime-local">
+                            </label>
+                            <label>
+                                Destination zone
+                                <select id="zoneTo"></select>
+                            </label>
+                        </div>
+                        <div class="actions">
+                            <button id="convertZone" type="button" class="primary">Convert time</button>
+                            <button id="zoneNow" type="button">Use current time</button>
+                        </div>
+                        <p id="zoneResult" class="result" role="status"></p>
+                    </div>
+                </section>
+
+                <!-- 09. SHIFT ASSISTANT -->
+                <section id="shiftAssistant" class="page-section ">
+                    <div class="page-heading">
+                        <h1>Shift Assistant</h1>
+                    </div>
+
+                    <!-- SHIFT SCHEDULE -->
+                    <div class="template-box">
+                        <div class="box-header">
+                            <h2>Shift schedule</h2>
+                            <span id="shiftStatus" class="muted"></span>
+                        </div>
+                        <div class="field-grid">
+                            <label>
+                                Start date and time
+                                <input type="datetime-local" id="shiftStart">
+                            </label>
+                            <label>
+                                Duration (hours)
+                                <input type="number" id="shiftHours" min="0.5" max="24" step="0.5" value="9">
+                            </label>
+                        </div>
+                        <div class="actions">
+                            <button id="startShift" type="button" class="primary">Save shift schedule</button>
+                            <button id="startNow" type="button">Start now</button>
+                        </div>
+                        <div class="countdown" id="shiftCountdown">—</div>
+                        <div class="progress-track">
+                            <div id="shiftProgress" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- BREAK & LUNCH TIMER -->
+                    <div class="template-box">
+                        <h2>Break &amp; lunch timer</h2>
+                        <div class="actions wrap">
+                            <button data-break="15" type="button">15 min break</button>
+                            <button data-break="30" type="button">30 min break</button>
+                            <button data-break="60" type="button">60 min lunch</button>
+                            <input
+                                id="customBreak"
+                                type="number"
+                                min="1"
+                                max="180"
+                                value="15"
+                                aria-label="Custom minutes"
+                            >
+                            <button id="startBreak" type="button">Start custom</button>
+                            <button id="stopBreak" type="button">Stop timer</button>
+                        </div>
+                        <div id="breakCountdown" class="countdown">00:00</div>
+                        <label class="check-label">
+                            <input type="checkbox" id="breakReminder">
+                            Show system notification when timer ends (if allowed)
+                        </label>
+                        <p id="breakStatus" role="status" class="muted"></p>
+                    </div>
+
+                    <!-- STAY AWAKE -->
+                    <div class="template-box">
+                        <h2>Stay Awake</h2>
+                        <p class="muted">
+                            Uses the browser screen wake lock while this page is visible. It does not simulate activity or override company idle or lock policies.
+                        </p>
+                        <button id="awakePage" type="button">Enable Stay Awake</button>
+                        <p id="awakeStatus" role="status" class="muted"></p>
+                    </div>
+                </section>
+
+                <!-- 10. SETTINGS -->
+                <section id="settings" class="page-section ">
+                    <div class="page-heading">
+                        <h1>Settings</h1>
+                    </div>
+
+                    <!-- PREFERENCES -->
+                    <div class="template-box">
+                        <h2>Preferences</h2>
+                        <div class="field-grid">
+                            <label>
+                                Default agent name
+                                <input id="settingAgent" maxlength="80">
+                            </label>
+                            <label>
+                                Daily case target
+                                <input id="settingTarget" type="number" min="1" max="9999">
+                            </label>
+                            <label>
+                                Preferred clock zone
+                                <select id="settingZone"></select>
+                            </label>
+                            <label>
+                                Theme
+                                <select id="settingTheme">
+                                    <option value="dark">Modern dark</option>
+                                    <option value="light">Light</option>
+                                </select>
+                            </label>
+                            <label>
+                                Layout density
+                                <select id="settingDensity">
+                                    <option value="comfortable">Comfortable</option>
+                                    <option value="compact">Compact</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="actions">
+                            <button id="saveSettings" type="button" class="primary">Save preferences</button>
+                        </div>
+                    </div>
+
+                    <!-- BACKUP PREFERENCES -->
+                    <div class="template-box">
+                        <h2>Backup preferences</h2>
+                        <p class="muted">
+                            Exports display preferences only, not cases, notes, templates, images or productivity history.
+                        </p>
+                        <div class="actions wrap">
+                            <button id="exportPrefs" type="button">Export preferences</button>
+                            <button id="importPrefs" type="button">Import preferences</button>
+                            <input type="file" id="prefsFile" accept=".json,application/json" hidden>
+                        </div>
+                    </div>
+
+                    <!-- LOCAL DATA -->
+                    <div class="template-box">
+                        <h2>Local data</h2>
+                        <p class="muted">
+                            Counts, general notes, preferences, generic presets and custom templates remain in this browser. Case entries and uploaded documents are not persisted. Storage is not encrypted, and data does not sync across devices. Use this tool only with company approval.
+                        </p>
+                        <button type="button" id="clearHistory" class="danger">Clear shift history</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- GLOBAL TOAST NOTIFICATIONS -->
+        <div id="toast" role="status" aria-live="polite"></div>
+
+        <!-- IMAGE CROPPING DIALOG -->
+        <dialog id="editImageDialog">
+            <form method="dialog">
+                <div class="box-header">
+                    <h2>Crop image</h2>
+                    <button type="submit" aria-label="Close">×</button>
+                </div>
+            </form>
+            <p class="muted">Set crop margins in percentages. Preview updates as you edit.</p>
+            <div class="crop-preview">
+                <img id="cropPreview" alt="Crop preview">
+            </div>
+            <div class="field-grid">
+                <label>
+                    Left %
+                    <input id="cropLeft" type="number" min="0" max="90" value="0">
+                </label>
+                <label>
+                    Top %
+                    <input id="cropTop" type="number" min="0" max="90" value="0">
+                </label>
+                <label>
+                    Right %
+                    <input id="cropRight" type="number" min="0" max="90" value="0">
+                </label>
+                <label>
+                    Bottom %
+                    <input id="cropBottom" type="number" min="0" max="90" value="0">
+                </label>
+            </div>
+            <button id="applyCrop" type="button" class="primary">Apply crop</button>
+        </dialog>
+
+        <!-- Load script.js after the workspace elements. -->
+        <script src="script.js"></script>
+    
+        <!-- State coverage for the live clocks created by script.js -->
+        <script>
+            (() => {
+                // Each row contains statewide coverage followed by regional exceptions.
+                const coverage = {
+                    "America/New_York": [
+                        "Connecticut, Delaware, Georgia, Maine, Maryland, Massachusetts, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Vermont, Virginia, West Virginia and Washington, DC.",
+                        "Most of Florida, Indiana and Michigan, plus eastern Kentucky and eastern Tennessee."
+                    ],
+                    "America/Chicago": [
+                        "Alabama, Arkansas, Illinois, Iowa, Louisiana, Minnesota, Mississippi, Missouri, Oklahoma and Wisconsin.",
+                        "Western Florida Panhandle, parts of northwestern and southwestern Indiana, western Kentucky, parts of Michigan’s Upper Peninsula, middle and western Tennessee, and most of Kansas, Nebraska, North Dakota, South Dakota and Texas."
+                    ],
+                    "America/Denver": [
+                        "Colorado, Montana, New Mexico, Utah and Wyoming.",
+                        "Southern Idaho, parts of western Kansas, Nebraska, North Dakota and South Dakota, far western Texas, West Wendover in Nevada, most of Malheur County in Oregon and the Navajo Nation in Arizona."
+                    ],
+                    "America/Los_Angeles": [
+                        "California and Washington.",
+                        "Northern Idaho, most of Nevada and most of Oregon."
+                    ],
+                    "America/Phoenix": [
+                        "",
+                        "Most of Arizona uses Mountain Standard Time year-round, including Phoenix, Tucson and the Hopi Reservation. For the Navajo Nation, use the Denver clock."
+                    ],
+                    "America/Anchorage": [
+                        "",
+                        "Most of Alaska, including Anchorage, Fairbanks and Juneau. For the western Aleutian Islands, use the Adak clock."
+                    ],
+                    "America/Adak": [
+                        "",
+                        "Alaska’s western Aleutian Islands, including Adak. Daylight saving time applies here."
+                    ],
+                    "Pacific/Honolulu": [
+                        "Hawaii. This clock stays on standard time year-round."
+                    ]
+                };
+
+                // Adak and Honolulu follow different summer schedules.
+                const adak = "America/Adak";
+                const label = "Aleutians • Adak";
+
+                if (!clockNodes.some(item => item.zone === adak)) {
+                    const card = document.createElement("div");
+                    const title = document.createElement("span");
+                    const time = document.createElement("strong");
+                    const day = document.createElement("small");
+
+                    card.className = "clock-card";
+                    title.textContent = label;
+                    card.append(title, time, day);
+
+                    const alaska = clockNodes.find(item => item.zone === "America/Anchorage");
+                    alaska.card.after(card);
+                    clockNodes.push({ zone: adak, card, time, day });
+                    ZONES.push([label, adak]);
+
+                    for (const id of ["zoneFrom", "zoneTo"]) {
+                        document.getElementById(id).add(new Option(label, adak));
+                    }
+
+                    updateClocks(new Date());
+                }
+
+                // A split state appears in every relevant clock.
+                const stateNames = {
+                    AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas",
+                    CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware",
+                    DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii",
+                    ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas",
+                    KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
+                    MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi",
+                    MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada",
+                    NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
+                    NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma",
+                    OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina",
+                    SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah",
+                    VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia",
+                    WI: "Wisconsin", WY: "Wyoming"
+                };
+                const codes = {
+                    "America/New_York": "CT DE DC FL GA IN KY ME MD MA MI NH NJ NY NC OH PA RI SC TN VT VA WV",
+                    "America/Chicago": "AL AR FL IL IN IA KS KY LA MI MN MS MO NE ND OK SD TN TX WI",
+                    "America/Denver": "AZ CO ID KS MT NE NV NM ND OR SD TX UT WY",
+                    "America/Los_Angeles": "CA ID NV OR WA",
+                    "America/Phoenix": "AZ",
+                    "America/Anchorage": "AK",
+                    "America/Adak": "AK",
+                    "Pacific/Honolulu": "HI"
+                };
+
+                const get = id => document.getElementById(id);
+                const make = (tag, text = "", cls = "") => {
+                    const node = document.createElement(tag);
+                    node.textContent = text;
+                    node.className = cls;
+                    return node;
+                };
+
+                // Manila is always visible, even while filtering the US clocks.
+                const home = clockNodes.find(item => item.zone === "Asia/Manila");
+                home.card.remove();
+                get("manilaTime").replaceWith(home.time);
+                get("manilaDate").replaceWith(home.day);
+
+                const cards = [];
+                for (const { zone, card, time, day } of clockNodes) {
+                    if (!codes[zone]) continue;
+                    const [name, city] = ZONES.find(pair => pair[1] === zone)[0].split(" • ");
+                    const top = make("div", "", "zone-top");
+                    const title = make("div");
+                    title.append(make("h2", name), make("span", city));
+
+                    const dial = make("div", "", "dial");
+                    dial.setAttribute("aria-hidden", "true");
+                    const hourHand = make("i");
+                    const minuteHand = make("i");
+                    dial.append(hourHand, minuteHand);
+                    top.append(title, dial);
+
+                    const footer = make("div", "", "zone-footer");
+                    const toggle = make("button");
+                    toggle.type = "button";
+                    const offset = make("span", "", "offset");
+                    footer.append(toggle, offset);
+
+                    const areas = make("div", "", "areas");
+                    areas.id = "coverage-" + cards.length;
+                    toggle.setAttribute("aria-controls", areas.id);
+                    const [whole, partial] = coverage[zone];
+                    if (whole) areas.append(make("b", "Statewide"), make("p", whole));
+                    if (partial) areas.append(make("b", "Regional coverage"), make("p", partial));
+                    card.replaceChildren(top, time, day, footer, areas);
+
+                    function expand(show) {
+                        areas.hidden = !show;
+                        toggle.textContent = show ? "Hide states −" : "View states +";
+                        toggle.setAttribute("aria-expanded", String(show));
+                        toggle.setAttribute("aria-label", toggle.textContent + " for " + name);
+                    }
+                    expand(false);
+                    toggle.onclick = () => {
+                        expand(areas.hidden);
+                        syncButton();
+                    };
+
+                    const formatter = new Intl.DateTimeFormat("en-US", {
+                        timeZone: zone, hour: "2-digit", minute: "2-digit",
+                        hourCycle: "h23", timeZoneName: "shortOffset"
+                    });
+                    function paint(now) {
+                        const parts = Object.fromEntries(formatter.formatToParts(now).map(p => [p.type, p.value]));
+                        const h = Number(parts.hour), m = Number(parts.minute);
+                        hourHand.style.transform = "rotate(" + (h * 30 + m / 2) + "deg)";
+                        minuteHand.style.transform = "rotate(" + m * 6 + "deg)";
+                        card.classList.toggle("daytime", h >= 6 && h < 18);
+                        offset.textContent = parts.timeZoneName.replace("GMT", "UTC");
+                    }
+                    cards.push({ card, areas, expand, paint, name, city, states: codes[zone].split(" ") });
+                }
+
+                const refresh = () => {
+                    const now = new Date();
+                    cards.forEach(item => item.paint(now));
+                };
+                refresh();
+                setInterval(refresh, 10000);
+
+                const visible = () => cards.filter(item => !item.card.hidden);
+                const allOpen = () => visible().every(item => !item.areas.hidden);
+                function syncButton() {
+                    get("allAreas").disabled = !visible().length;
+                    get("allAreas").textContent = visible().length && allOpen() ? "Hide all states" : "Show all states";
+                }
+                get("allAreas").onclick = () => {
+                    const open = !allOpen();
+                    visible().forEach(item => item.expand(open));
+                    syncButton();
+                };
+
+                get("zoneSearch").oninput = event => {
+                    const q = event.target.value.trim().toLowerCase();
+                    const exact = Object.keys(stateNames).find(code =>
+                        code.toLowerCase() === q || stateNames[code].toLowerCase() === q
+                    );
+                    for (const item of cards) {
+                        const match = exact ? item.states.includes(exact) :
+                            item.states.some(code => stateNames[code].toLowerCase().includes(q)) ||
+                            (item.name + " " + item.city).toLowerCase().includes(q);
+                        item.card.hidden = !match;
+                        item.expand(Boolean(q) && match);
+                    }
+                    const count = visible().length;
+                    const message = get("zoneMatches");
+                    message.hidden = !q || count === 1;
+                    message.textContent = count ? count + " clocks match. Check the city or county before scheduling." :
+                        "No matching clock. Try a state name or two-letter abbreviation.";
+                    syncButton();
+                };
+            })();
+        </script>
+    </body>
+</html>
