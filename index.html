@@ -370,8 +370,70 @@
 
                 <!-- 02. COPYPASTE -->
                 <section id="copypaste" class="page-section active">
+
+                    <!-- =========================================
+                        COPYPASTE QUICK NAVIGATION
+                        Sticky navigation for template categories
+                    ========================================== -->
+
                     <div class="page-heading">
-                        <h1>CopyPaste</h1>
+
+                        <nav
+                            class="cp-quick-nav"
+                            id="cpQuickNav"
+                            aria-label="CopyPaste quick navigation"
+                        >
+
+                            <button
+                                type="button"
+                                class="cp-quick-btn cp-indigo active"
+                                data-cp-target="cpConfirmation"
+                            >
+                                Confirmation of Entry
+                            </button>
+
+                            <button
+                                type="button"
+                                class="cp-quick-btn cp-indigo"
+                                data-cp-target="cpScheduling"
+                            >
+                                Scheduling Assistance
+                            </button>
+
+                            <button
+                                type="button"
+                                class="cp-quick-btn cp-indigo"
+                                data-cp-target="cpWdir"
+                            >
+                                WDIR
+                            </button>
+
+                            <button
+                                type="button"
+                                class="cp-quick-btn cp-indigo"
+                                data-cp-target="cpPestpacId"
+                            >
+                                PestPac ID
+                            </button>
+
+                            <button
+                                type="button"
+                                class="cp-quick-btn cp-blue"
+                                data-cp-target="cpSalesforce"
+                            >
+                                Salesforce CopyPaste
+                            </button>
+
+                            <button
+                                type="button"
+                                class="cp-quick-btn cp-green"
+                                data-cp-target="cpClosing"
+                            >
+                                Salesforce Closing
+                            </button>
+
+                        </nav>
+
                     </div>
 
                     <!-- PESTPAC COPYPASTE -->
@@ -383,7 +445,9 @@
                                 <input id="agentName" value="INTJMUNAR" type="text" autocomplete="off">
                             </div>
                         </div>
-                        <h3 class="group-heading">Confirmation of entry</h3>
+                        <h3 class="group-heading" id="cpConfirmation">
+                            Confirmation of entry
+                        </h3>
                         <div class="copy-item">
                             <span id="scheduled"></span>
                             <button type="button" onclick="copyText('scheduled')">Copy</button>
@@ -400,7 +464,9 @@
                             <span id="PlacedPast"></span>
                             <button type="button" onclick="copyText('PlacedPast')">Copy</button>
                         </div>
-                        <h3 class="group-heading">WDIR</h3>
+                        <h3 class="group-heading" id="cpWdir">
+                            WDIR
+                        </h3>
                         <div class="copy-item">
                             <span id="WDO1"></span>
                             <button type="button" onclick="copyText('WDO1')">Copy</button>
@@ -409,12 +475,16 @@
                             <span id="WDO2"></span>
                             <button type="button" onclick="copyText('WDO2')">Copy</button>
                         </div>
-                        <h3 class="group-heading">PESTPAC ID</h3>
+                        <h3 class="group-heading" id="cpPestpacId">
+                            PESTPAC ID
+                        </h3>
                         <div class="copy-item">
                             <span id="INT"></span>
                             <button type="button" onclick="copyText('INT')">Copy</button>
                         </div>
-                        <h3 class="group-heading">Scheduling Assistance</h3>
+                        <h3 class="group-heading" id="cpScheduling">
+                            Scheduling Assistance
+                        </h3>
                         <div class="copy-item">
                             <span id="Unable1"></span>
                             <button type="button" onclick="copyText('Unable1')">Copy</button>
@@ -435,7 +505,9 @@
 
                     <!-- SALESFORCE COPYPASTE -->
                     <div class="template-box">
-                        <h2>Salesforce CopyPaste</h2>
+                        <h2 id="cpSalesforce">
+                            Salesforce CopyPaste
+                        </h2>
                         <div class="copy-item">
                             <span id="weekend"></span>
                             <button type="button" onclick="copyText('weekend')">Copy</button>
@@ -448,7 +520,9 @@
 
                     <!-- SALESFORCE CLOSING COPYPASTE -->
                     <div class="template-box">
-                        <h2>Salesforce Closing CopyPaste</h2>
+                        <h2 id="cpClosing">
+                            Salesforce Closing CopyPaste
+                        </h2>
                         <div class="copy-item">
                             <span id="closing1"></span>
                             <button type="button" onclick="copyText('closing1')">Copy</button>

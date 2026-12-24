@@ -1111,3 +1111,346 @@ $("pdfInput").onchange=async e=>{const files=Array.from(e.target.files);e.target
 $("clearPdf").onclick=()=>{pdfDocs=[];pdfPages=[];$("pdfStatus").textContent="";renderPdfPages();};
 $("mergePdf").onclick=async()=>{if(!pdfPages.length||pdfBusy)return;pdfBusy=true;renderPdfPages();$("pdfStatus").textContent="Merging pages…";try{const {PDFDocument}=await loadPdfLib();const output=await PDFDocument.create();for(const page of pdfPages){const [copied]=await output.copyPages(pdfDocs[page.doc],[page.index]);output.addPage(copied);}downloadBlob(new Blob([await output.save()],{type:"application/pdf"}),"Merged.pdf");$("pdfStatus").textContent=pdfPages.length+" pages exported.";}catch(err){$("pdfStatus").textContent="Merge failed: "+err.message;}finally{pdfBusy=false;renderPdfPages();}};
 updateDailyTracker();tick();setInterval(tick,1000);
+
+/* =========================================
+   COPYPASTE QUICK NAVIGATION
+
+   Features:
+   - Instant category navigation
+   - Automatic active button highlighting
+   - Dynamic sticky navigation offset
+   - Responsive navigation support
+========================================= */
+
+(() => {
+
+    // Get workspace elements
+
+    const workspace = document.getElementById(
+        "workspaceContent"
+    );
+
+    const copyPastePage = document.getElementById(
+        "copypaste"
+    );
+
+    const quickNav = document.getElementById(
+        "cpQuickNav"
+    );
+
+
+    // Stop initialization if required HTML is missing
+
+    if (!workspace || !copyPastePage || !quickNav) {
+        return;
+    }
+
+
+    const stickyContainer = quickNav.parentElement;
+
+    const quickButtons = Array.from(
+        quickNav.querySelectorAll(".cp-quick-btn")
+    );
+
+
+    // Match navigation buttons with their target headings
+
+    const navigationItems = quickButtons
+        .map(button => {
+
+            const target = document.getElementById(
+                button.dataset.cpTarget
+            );
+
+            return {
+                button,
+                target
+            };
+
+        })
+        .filter(item => item.target);
+
+
+    // Sort according to actual page order
+
+    navigationItems.sort((a, b) => {
+
+        if (a.target === b.target) {
+            return 0;
+        }
+
+        return a.target.compareDocumentPosition(b.target)
+            & Node.DOCUMENT_POSITION_FOLLOWING
+                ? -1
+                : 1;
+
+    });
+
+
+    /* =====================================
+       GET STICKY NAVIGATION HEIGHT
+    ====================================== */
+
+    function getNavigationOffset() {
+
+        return stickyContainer.offsetHeight + 12;
+
+    }
+
+
+    /* =====================================
+       UPDATE SCROLL OFFSET
+    ====================================== */
+
+    function updateNavigationOffset() {
+
+        if (!copyPastePage.classList.contains("active")) {
+            return;
+        }
+
+        copyPastePage.style.setProperty(
+            "--cp-nav-offset",
+            `${getNavigationOffset()}px`
+        );
+
+    }
+
+
+    /* =====================================
+       HIGHLIGHT SELECTED BUTTON
+    ====================================== */
+
+    function setActiveButton(selectedButton) {
+
+        quickButtons.forEach(button => {
+
+            const isActive = button === selectedButton;
+
+            button.classList.toggle(
+                "active",
+                isActive
+            );
+
+            if (isActive) {
+
+                button.setAttribute(
+                    "aria-current",
+                    "location"
+                );
+
+            } else {
+
+                button.removeAttribute("aria-current");
+
+            }
+
+        });
+
+    }
+
+
+    /* =====================================
+       INSTANT SCROLL TO SELECTED CATEGORY
+    ====================================== */
+
+    function navigateToCategory(item) {
+
+        if (!copyPastePage.classList.contains("active")) {
+            return;
+        }
+
+        const workspaceRect =
+            workspace.getBoundingClientRect();
+
+        const targetRect =
+            item.target.getBoundingClientRect();
+
+        const targetPosition =
+            workspace.scrollTop +
+            targetRect.top -
+            workspaceRect.top -
+            getNavigationOffset();
+
+
+        // Immediately jump to the selected category
+
+        workspace.scrollTo({
+
+            top: Math.max(0, targetPosition),
+
+            behavior: "instant"
+
+        });
+
+
+        // Highlight the clicked button
+
+        setActiveButton(item.button);
+
+    }
+
+
+    /* =====================================
+       BUTTON CLICK EVENTS
+    ====================================== */
+
+    navigationItems.forEach(item => {
+
+        item.button.addEventListener("click", () => {
+
+            navigateToCategory(item);
+
+        });
+
+    });
+
+
+    /* =====================================
+       AUTOMATIC ACTIVE CATEGORY DETECTION
+    ====================================== */
+
+    function detectCurrentCategory() {
+
+        if (!copyPastePage.classList.contains("active")) {
+            return;
+        }
+
+        if (navigationItems.length === 0) {
+            return;
+        }
+
+        const workspaceRect =
+            workspace.getBoundingClientRect();
+
+        const detectionPosition =
+            workspaceRect.top +
+            getNavigationOffset() +
+            10;
+
+        let currentItem = navigationItems[0];
+
+
+        // Check which heading has reached the navigation bar
+
+        navigationItems.forEach(item => {
+
+            const headingPosition =
+                item.target.getBoundingClientRect().top;
+
+            if (headingPosition <= detectionPosition) {
+
+                currentItem = item;
+
+            }
+
+        });
+
+
+        // Detect when the user reaches the bottom
+
+        const reachedBottom =
+            workspace.scrollTop +
+            workspace.clientHeight >=
+            workspace.scrollHeight - 3;
+
+        if (reachedBottom && workspace.scrollTop > 0) {
+
+            currentItem =
+                navigationItems[navigationItems.length - 1];
+
+        }
+
+        setActiveButton(currentItem.button);
+
+    }
+
+
+    /* =====================================
+       SCROLL EVENT LISTENER
+    ====================================== */
+
+    let scrollPending = false;
+
+    workspace.addEventListener("scroll", () => {
+
+        if (scrollPending) return;
+
+        scrollPending = true;
+
+        requestAnimationFrame(() => {
+
+            detectCurrentCategory();
+
+            scrollPending = false;
+
+        });
+
+    }, { passive: true });
+
+
+    /* =====================================
+       RESPONSIVE NAVIGATION ADJUSTMENTS
+    ====================================== */
+
+    window.addEventListener("resize", () => {
+
+        updateNavigationOffset();
+
+        detectCurrentCategory();
+
+    });
+
+
+    // Recalculate when the sidebar changes width
+    // or navigation buttons wrap onto another row
+
+    if ("ResizeObserver" in window) {
+
+        const navigationObserver = new ResizeObserver(() => {
+
+            updateNavigationOffset();
+
+            detectCurrentCategory();
+
+        });
+
+        navigationObserver.observe(stickyContainer);
+
+    }
+
+
+    /* =====================================
+       DETECT RETURN TO COPYPASTE PAGE
+    ====================================== */
+
+    const pageObserver = new MutationObserver(() => {
+
+        if (copyPastePage.classList.contains("active")) {
+
+            requestAnimationFrame(() => {
+
+                updateNavigationOffset();
+
+                detectCurrentCategory();
+
+            });
+
+        }
+
+    });
+
+    pageObserver.observe(copyPastePage, {
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+
+
+    /* =====================================
+       INITIALIZE QUICK NAVIGATION
+    ====================================== */
+
+    updateNavigationOffset();
+
+    detectCurrentCategory();
+
+})();

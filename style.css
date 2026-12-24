@@ -151,3 +151,957 @@ dialog::backdrop {background:#000a}
  .box-header{gap:8px}.name-input{width:100%}.name-input input{flex:1;width:auto}.case-row {grid-template-columns:22px minmax(75px,1fr) 76px;gap:5px;padding:8px 0}.case-row .case-description{grid-row:2;grid-column:2/4}.case-row .row-actions{grid-column:3;grid-row:1}.case-head span:nth-child(3){display:none}.case-head span:last-child{grid-column:3}.case-row .row-actions button{padding:6px;font-size:11px}.copy-item{gap:9px}.copy-item span{font-size:12px}.copy-item button{min-width:55px;padding:7px 9px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:10px}.metric strong{font-size:21px}.history-row{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* =========================================
+   COPYPASTE PAGE REDESIGN
+   Improved readability and visual distinction
+
+   Container colors:
+   1. PestPac            - Indigo
+   2. Salesforce         - Sky Blue
+   3. Salesforce Closing - Emerald
+   4. Custom Templates   - Amber
+========================================= */
+
+
+/* =========================================
+   01. MAIN COPYPASTE CONTAINER
+========================================= */
+
+#copypaste {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+}
+
+#copypaste .page-heading {
+    margin-bottom: 18px;
+}
+
+#copypaste .page-heading h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+
+/* =========================================
+   02. DARK MODE COLOR PALETTE
+========================================= */
+
+/* PestPac - Indigo */
+
+#copypaste .template-box:nth-child(2) {
+    --cp-accent: #a5b4fc;
+    --cp-background: #1c1e32;
+    --cp-border: #414675;
+    --cp-hover: #292d4a;
+    --cp-button: #343963;
+    --cp-button-hover: #484f87;
+    --cp-divider: #343858;
+}
+
+
+/* Salesforce - Sky Blue */
+
+#copypaste .template-box:nth-child(3) {
+    --cp-accent: #7dd3fc;
+    --cp-background: #142633;
+    --cp-border: #28546d;
+    --cp-hover: #1d3749;
+    --cp-button: #204761;
+    --cp-button-hover: #2c6080;
+    --cp-divider: #254354;
+}
+
+
+/* Salesforce Closing - Emerald */
+
+#copypaste .template-box:nth-child(4) {
+    --cp-accent: #6ee7b7;
+    --cp-background: #142b27;
+    --cp-border: #286050;
+    --cp-hover: #1c3d35;
+    --cp-button: #205446;
+    --cp-button-hover: #2c715d;
+    --cp-divider: #264a40;
+}
+
+
+/* Custom Templates - Amber */
+
+#copypaste .template-box:nth-child(5) {
+    --cp-accent: #fcd34d;
+    --cp-background: #2b2519;
+    --cp-border: #65512a;
+    --cp-hover: #3d3422;
+    --cp-button: #574522;
+    --cp-button-hover: #745b2a;
+    --cp-divider: #4a3e26;
+}
+
+
+/* =========================================
+   03. TEMPLATE BOX DESIGN
+========================================= */
+
+#copypaste .template-box {
+    width: 100%;
+    max-width: none;
+
+    margin: 0 0 20px;
+    padding: 22px 24px;
+
+    background: var(--cp-background, var(--panel));
+
+    border: 1px solid var(--cp-border, var(--border));
+    border-left: 4px solid var(--cp-accent, var(--accent));
+
+    border-radius: 14px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* =========================================
+   04. CONTAINER TITLES
+========================================= */
+
+#copypaste .template-box h2 {
+    color: var(--cp-accent, var(--accent));
+
+    font-size: 22px;
+    font-weight: 800;
+
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+}
+
+#copypaste .template-box > h2 {
+    margin-bottom: 16px;
+}
+
+#copypaste .box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   05. CATEGORY HEADINGS
+
+   Examples:
+   - Confirmation of entry
+   - WDIR
+   - PestPac ID
+   - Scheduling Assistance
+========================================= */
+
+#copypaste .group-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 24px 0 10px;
+    padding: 0 4px;
+
+    color: var(--cp-accent, var(--accent));
+
+    font-size: 16px;
+    font-weight: 800;
+
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+
+/* Small colored indicator beside category titles */
+
+#copypaste .group-heading::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 5px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    background: var(--cp-accent, var(--accent));
+
+    border-radius: 4px;
+}
+
+
+/* Reduce the space above the first category */
+
+#copypaste .box-header + .group-heading {
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   06. TEMPLATE ROWS
+========================================= */
+
+#copypaste .copy-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 12px;
+
+    border-top: 1px solid var(--cp-divider, var(--border));
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+
+/* Highlight the entire row when hovering */
+
+#copypaste .copy-item:hover {
+    background: var(--cp-hover, var(--raised));
+}
+
+
+/* Highlight when a button receives keyboard focus */
+
+#copypaste .copy-item:focus-within {
+    background: var(--cp-hover, var(--raised));
+}
+
+
+/* =========================================
+   07. MAIN COPYPASTE SENTENCE TEXT
+
+   Modify font-size here if you want
+   larger or smaller template text.
+========================================= */
+
+#copypaste .copy-item > span {
+    flex: 1;
+    min-width: 0;
+
+    color: #f1f5f9;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    line-height: 1.65;
+    letter-spacing: 0.1px;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: pre-wrap;
+}
+
+
+/* =========================================
+   08. COPY BUTTONS
+========================================= */
+
+#copypaste .copy-item > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 92px;
+    min-height: 42px;
+
+    padding: 10px 20px;
+
+    background: var(--cp-button, var(--raised));
+
+    color: var(--cp-accent, var(--accent));
+
+    border: 1px solid var(--cp-border, var(--border));
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.12s ease;
+}
+
+
+/* Copy button hover */
+
+#copypaste .copy-item > button:hover:not(:disabled) {
+    background: var(--cp-button-hover, var(--raised));
+
+    color: #ffffff;
+
+    border-color: var(--cp-accent, var(--accent));
+
+    transform: translateY(-1px);
+}
+
+
+/* Copy button click animation */
+
+#copypaste .copy-item > button:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================================
+   09. AGENT NAME INPUT
+========================================= */
+
+#copypaste .name-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#copypaste .name-input label {
+    color: var(--cp-accent, var(--accent));
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#copypaste .name-input input {
+    width: 190px;
+
+    padding: 10px 14px;
+
+    background: var(--input);
+
+    color: var(--text);
+
+    border: 1px solid var(--cp-border, var(--border));
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#copypaste .name-input input:focus {
+    border-color: var(--cp-accent, var(--accent));
+
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+}
+
+
+/* =========================================
+   10. CUSTOM TEMPLATE DESIGN
+========================================= */
+
+#copypaste #customTemplates .copy-item {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#copypaste #customTemplates .copy-item > div:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#copypaste #customTemplates .copy-item strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--cp-accent);
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+#copypaste #customTemplates .copy-item p {
+    color: #f1f5f9;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    line-height: 1.65;
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+}
+
+#copypaste #customTemplates .actions {
+    margin-top: 0;
+}
+
+#copypaste #customTemplates .actions button {
+    font-size: 14px;
+    font-weight: 700;
+
+    min-height: 38px;
+
+    border-radius: 8px;
+}
+
+#copypaste #newTemplate {
+    padding: 10px 18px;
+
+    background: var(--cp-button);
+
+    color: var(--cp-accent);
+
+    border: 1px solid var(--cp-border);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#copypaste #newTemplate:hover {
+    background: var(--cp-button-hover);
+}
+
+
+/* =========================================
+   11. LIGHT MODE COLOR PALETTE
+========================================= */
+
+/* PestPac - Light Indigo */
+
+:root[data-theme="light"]
+#copypaste .template-box:nth-child(2) {
+    --cp-accent: #4338ca;
+    --cp-background: #f3f4ff;
+    --cp-border: #c7d2fe;
+    --cp-hover: #e8eaff;
+    --cp-button: #e0e7ff;
+    --cp-button-hover: #4f46e5;
+    --cp-divider: #dce1f8;
+}
+
+
+/* Salesforce - Light Sky Blue */
+
+:root[data-theme="light"]
+#copypaste .template-box:nth-child(3) {
+    --cp-accent: #0369a1;
+    --cp-background: #f0f9ff;
+    --cp-border: #bae6fd;
+    --cp-hover: #e0f2fe;
+    --cp-button: #dbeffd;
+    --cp-button-hover: #0369a1;
+    --cp-divider: #d1e8f5;
+}
+
+
+/* Salesforce Closing - Light Emerald */
+
+:root[data-theme="light"]
+#copypaste .template-box:nth-child(4) {
+    --cp-accent: #047857;
+    --cp-background: #ecfdf5;
+    --cp-border: #a7f3d0;
+    --cp-hover: #d1fae5;
+    --cp-button: #d1fae5;
+    --cp-button-hover: #047857;
+    --cp-divider: #c2eddb;
+}
+
+
+/* Custom Templates - Light Amber */
+
+:root[data-theme="light"]
+#copypaste .template-box:nth-child(5) {
+    --cp-accent: #92400e;
+    --cp-background: #fffbeb;
+    --cp-border: #fde68a;
+    --cp-hover: #fef3c7;
+    --cp-button: #fef3c7;
+    --cp-button-hover: #b45309;
+    --cp-divider: #f1e3b6;
+}
+
+
+/* Light mode sentence text */
+
+:root[data-theme="light"]
+#copypaste .copy-item > span,
+
+:root[data-theme="light"]
+#copypaste #customTemplates .copy-item p {
+    color: #1e293b;
+}
+
+
+/* Light mode container shadows */
+
+:root[data-theme="light"]
+#copypaste .template-box {
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================================
+   12. COMPACT MODE
+
+   Retains larger text while reducing spacing.
+========================================= */
+
+:root[data-density="compact"]
+#copypaste .template-box {
+    padding: 16px 20px;
+    margin-bottom: 14px;
+}
+
+:root[data-density="compact"]
+#copypaste .copy-item {
+    padding: 8px 10px;
+}
+
+:root[data-density="compact"]
+#copypaste .copy-item > span {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+:root[data-density="compact"]
+#copypaste .group-heading {
+    margin-top: 16px;
+    margin-bottom: 6px;
+}
+
+:root[data-density="compact"]
+#copypaste .copy-item > button {
+    min-height: 36px;
+    padding: 7px 16px;
+}
+
+
+/* =========================================
+   13. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    #copypaste .template-box {
+        padding: 18px;
+    }
+
+    #copypaste .copy-item {
+        gap: 14px;
+        padding: 12px 8px;
+    }
+
+    #copypaste .copy-item > span {
+        font-size: 17px;
+    }
+
+    #copypaste .copy-item > button {
+        min-width: 80px;
+        padding: 9px 15px;
+    }
+
+}
+
+
+/* =========================================
+   14. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    #copypaste .page-heading h1 {
+        font-size: 24px;
+    }
+
+    #copypaste .template-box {
+        padding: 16px 14px;
+        margin-bottom: 16px;
+
+        border-radius: 12px;
+        border-left-width: 3px;
+    }
+
+    #copypaste .template-box h2 {
+        font-size: 20px;
+    }
+
+    #copypaste .group-heading {
+        font-size: 14px;
+        margin-top: 20px;
+    }
+
+    #copypaste .copy-item {
+        gap: 10px;
+        padding: 12px 4px;
+    }
+
+    #copypaste .copy-item > span,
+    #copypaste #customTemplates .copy-item p {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.6;
+    }
+
+    #copypaste .copy-item > button {
+        min-width: 65px;
+        min-height: 40px;
+
+        padding: 8px 12px;
+
+        font-size: 14px;
+    }
+
+    #copypaste .name-input {
+        width: 100%;
+        gap: 10px;
+    }
+
+    #copypaste .name-input input {
+        width: auto;
+        min-width: 0;
+        flex: 1;
+
+        font-size: 16px;
+    }
+
+    #copypaste .name-input label {
+        font-size: 14px;
+    }
+
+    #copypaste #customTemplates .copy-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+
+/* =========================================
+   15. REDUCED MOTION SUPPORT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #copypaste .template-box,
+    #copypaste .copy-item,
+    #copypaste .copy-item button {
+        transition: none;
+        transform: none;
+    }
+
+}
+
+/* =========================================
+   COPYPASTE STICKY QUICK NAVIGATION
+========================================= */
+
+
+/* Remove unnecessary space above navigation */
+
+.workspace-content:has(#copypaste.active) {
+    padding-top: 0;
+}
+
+
+/* =========================================
+   01. STICKY NAVIGATION CONTAINER
+========================================= */
+
+#copypaste > .page-heading {
+    position: sticky;
+    top: 0;
+
+    z-index: 15;
+
+    width: 100%;
+
+    margin: 0 0 16px;
+    padding: 12px 0;
+
+    background: var(--bg);
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* Navigation button wrapper */
+
+#copypaste .cp-quick-nav {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 10px 12px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================
+   02. NAVIGATION BUTTONS
+========================================= */
+
+#copypaste .cp-quick-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 0 auto;
+
+    min-height: 40px;
+
+    padding: 10px 15px;
+
+    background: transparent;
+
+    color: var(--cp-nav-color);
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: none;
+}
+
+
+/* =========================================
+   03. CATEGORY COLORS - DARK MODE
+========================================= */
+
+
+/* PestPac categories */
+
+#copypaste .cp-indigo {
+    --cp-nav-color: #a5b4fc;
+    --cp-nav-background: #303458;
+    --cp-nav-border: #535a98;
+    --cp-nav-hover: #252942;
+}
+
+
+/* Salesforce CopyPaste */
+
+#copypaste .cp-blue {
+    --cp-nav-color: #7dd3fc;
+    --cp-nav-background: #1d4057;
+    --cp-nav-border: #347398;
+    --cp-nav-hover: #193346;
+}
+
+
+/* Salesforce Closing */
+
+#copypaste .cp-green {
+    --cp-nav-color: #6ee7b7;
+    --cp-nav-background: #1c493c;
+    --cp-nav-border: #327b65;
+    --cp-nav-hover: #193a31;
+}
+
+
+/* =========================================
+   04. BUTTON HOVER AND ACTIVE STATES
+========================================= */
+
+#copypaste .cp-quick-btn:hover:not(:disabled) {
+    background: var(--cp-nav-hover);
+
+    color: var(--cp-nav-color);
+
+    border-color: var(--cp-nav-border);
+}
+
+
+/* Currently selected category */
+
+#copypaste .cp-quick-btn.active {
+    background: var(--cp-nav-background);
+
+    color: var(--cp-nav-color);
+
+    border-color: var(--cp-nav-border);
+
+    box-shadow:
+        inset 0 -3px 0 var(--cp-nav-color);
+
+    font-weight: 800;
+}
+
+
+/* Button press */
+
+#copypaste .cp-quick-btn:active {
+    background: var(--cp-nav-background);
+}
+
+
+/* =========================================
+   05. LIGHT MODE COLORS
+========================================= */
+
+
+/* PestPac */
+
+:root[data-theme="light"]
+#copypaste .cp-indigo {
+    --cp-nav-color: #4338ca;
+    --cp-nav-background: #e0e7ff;
+    --cp-nav-border: #a5b4fc;
+    --cp-nav-hover: #eef2ff;
+}
+
+
+/* Salesforce CopyPaste */
+
+:root[data-theme="light"]
+#copypaste .cp-blue {
+    --cp-nav-color: #0369a1;
+    --cp-nav-background: #dbeafe;
+    --cp-nav-border: #7dd3fc;
+    --cp-nav-hover: #f0f9ff;
+}
+
+
+/* Salesforce Closing */
+
+:root[data-theme="light"]
+#copypaste .cp-green {
+    --cp-nav-color: #047857;
+    --cp-nav-background: #d1fae5;
+    --cp-nav-border: #6ee7b7;
+    --cp-nav-hover: #ecfdf5;
+}
+
+
+/* =========================================
+   06. SCROLL TARGETS
+========================================= */
+
+#copypaste #cpConfirmation,
+#copypaste #cpScheduling,
+#copypaste #cpWdir,
+#copypaste #cpPestpacId,
+#copypaste #cpSalesforce,
+#copypaste #cpClosing {
+    scroll-margin-top: var(--cp-nav-offset, 90px);
+}
+
+
+/* =========================================
+   07. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    #copypaste .cp-quick-nav {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    #copypaste .cp-quick-btn {
+        padding: 9px 12px;
+
+        font-size: 13px;
+        min-height: 36px;
+    }
+
+}
+
+
+/* =========================================
+   08. MOBILE RESPONSIVENESS
+   Horizontal scrolling to save screen space
+========================================= */
+
+@media (max-width: 768px) {
+
+    #copypaste > .page-heading {
+        padding: 8px 0;
+        margin-bottom: 12px;
+    }
+
+    #copypaste .cp-quick-nav {
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        gap: 6px;
+
+        padding: 8px;
+
+        scrollbar-width: thin;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #copypaste .cp-quick-btn {
+        flex: 0 0 auto;
+
+        padding: 9px 14px;
+
+        min-height: 38px;
+
+        font-size: 13px;
+    }
+
+    #copypaste .cp-quick-nav::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    #copypaste .cp-quick-nav::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 10px;
+    }
+
+}
