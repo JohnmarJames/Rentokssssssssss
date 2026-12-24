@@ -5,6 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="color-scheme" content="dark light">
         <title>NBO Sales Entry Workspace</title>
+
+        <!-- NBO Workspace Favicon -->
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='bold' fill='white'%3EN%3C/text%3E%3C/svg%3E"
+        >
         <link rel="stylesheet" href="style.css">
         <style>
             /* Clock styles are limited to the time zone page. */
@@ -821,30 +828,145 @@
                         <h1>Shift Assistant</h1>
                     </div>
 
-                    <!-- SHIFT SCHEDULE -->
-                    <div class="template-box">
+                    <!-- =========================================
+                        LIVE SHIFT PROGRESS
+
+                        Schedule information is automatically
+                        retrieved from Shift Preferences.
+                    ========================================== -->
+
+                    <div class="template-box" id="liveShiftCard">
+
+                        <!-- SECTION HEADER -->
                         <div class="box-header">
-                            <h2>Shift schedule</h2>
-                            <span id="shiftStatus" class="muted"></span>
+
+                            <h2>Shift Progress</h2>
+
+                            <span id="shiftStatus" class="muted">
+                                Loading schedule...
+                            </span>
+
                         </div>
-                        <div class="field-grid">
-                            <label>
-                                Start date and time
-                                <input type="datetime-local" id="shiftStart">
-                            </label>
-                            <label>
-                                Duration (hours)
-                                <input type="number" id="shiftHours" min="0.5" max="24" step="0.5" value="9">
-                            </label>
+
+
+                        <!-- SHIFT COUNTDOWN -->
+                        <div class="shift-countdown-container">
+
+                            <p class="muted" id="shiftCountdownLabel">
+                                Time remaining
+                            </p>
+
+                            <div class="countdown" id="shiftCountdown">
+                                00:00:00
+                            </div>
+
                         </div>
-                        <div class="actions">
-                            <button id="startShift" type="button" class="primary">Save shift schedule</button>
-                            <button id="startNow" type="button">Start now</button>
-                        </div>
-                        <div class="countdown" id="shiftCountdown">—</div>
+
+
+                        <!-- PROGRESS BAR -->
                         <div class="progress-track">
-                            <div id="shiftProgress" class="progress-fill"></div>
+
+                            <div
+                                class="progress-fill"
+                                id="shiftProgress"
+                            ></div>
+
                         </div>
+
+
+                        <!-- PROGRESS PERCENTAGE -->
+                        <div class="box-header">
+
+                            <span class="muted">
+                                Shift completion
+                            </span>
+
+                            <strong id="shiftProgressPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <!-- SHIFT STATISTICS -->
+                        <div class="metric-grid">
+
+                            <div class="metric">
+
+                                <span>Shift Start</span>
+
+                                <strong id="liveShiftStart">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="metric">
+
+                                <span>End of Shift</span>
+
+                                <strong id="liveShiftEnd">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="metric">
+
+                                <span>Elapsed Time</span>
+
+                                <strong id="liveShiftElapsed">
+                                    00:00:00
+                                </strong>
+
+                            </div>
+
+
+                            <div class="metric">
+
+                                <span>Working Hours</span>
+
+                                <strong id="liveWorkingHours">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="metric">
+
+                                <span>Productive Time Elapsed</span>
+
+                                <strong id="liveProductiveTime">
+                                    00:00:00
+                                </strong>
+
+                            </div>
+
+
+                            <div class="metric">
+
+                                <span>Scheduled Breaks</span>
+
+                                <strong id="liveBreakDuration">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SCHEDULE INFORMATION -->
+                        <p class="muted">
+
+                            Schedule automatically follows your saved
+                            Shift Preferences using Philippine time.
+
+                        </p>
+
                     </div>
 
                     <!-- BREAK & LUNCH TIMER -->
@@ -987,8 +1109,14 @@
             <button id="applyCrop" type="button" class="primary">Apply crop</button>
         </dialog>
 
-        <!-- Load script.js after the workspace elements. -->
+        <!-- Main workspace functionality -->
         <script src="script.js"></script>
+
+        <!-- Case handling timer -->
+        <script src="case-timer.js"></script>
+
+        <!-- Shift schedule and break preferences -->
+        <script src="shift-settings.js"></script>
     
         <!-- State coverage for the live clocks created by script.js -->
         <script>
